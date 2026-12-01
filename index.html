@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>波士顿阿漂 · 绿卡数据工具</title>
-<meta name="description" content="中国大陆职业移民的免费数据工具：EB-1 / EB-2 / EB-3 的 485 排队位置查询，NIW / EB-1A / EB-1B 批准案例对比。数据来自 USCIS 月度积压表和公开批准案例。">
+<meta name="description" content="中国大陆职业移民的免费数据工具：485 排队位置、NIW / EB-1 批准案例对比、PERM 进度估算、公司 PERM 记录、广州领馆每月签发。数据来自 USCIS、劳工部和国务院。">
 <meta property="og:title" content="波士顿阿漂 · 绿卡数据工具">
 <meta property="og:description" content="485 排到哪了、你的引用数在批下来的人里排第几，自己查。">
 <meta property="og:type" content="website">
@@ -20,7 +20,7 @@
   <p class="kicker">中国大陆 · 职业移民 · 公开数据</p>
   <h1>绿卡排到哪了，<br>自己查。</h1>
   <div class="rule"></div>
-  <p class="lede">把 USCIS 每个月公布的积压数据，和几千个公开的批准案例，做成了能直接查的小工具。免费，打开就能用。</p>
+  <p class="lede">把 USCIS、劳工部、国务院公布的数据，和几千个公开的批准案例，做成了能直接查的小工具。免费，打开就能用。</p>
 
   <div class="card">
     <h2>485 排队位置</h2>
@@ -42,12 +42,39 @@
     <p class="meta num">数据：<span id="cases"></span></p>
   </div>
 
+  <div class="card">
+    <h2>PERM 还要等多久</h2>
+    <p>输入 PERM 递交的月份，看劳工部现在批到哪了、大概什么时候轮到你。</p>
+    <div class="btns">
+      <a href="/perm-timeline/">开始估算</a>
+    </div>
+    <p class="meta num">数据：<span id="perm1"></span></p>
+  </div>
+
+  <div class="card">
+    <h2>查公司的 PERM 记录</h2>
+    <p>输入公司英文名，看它一年办多少 PERM、批了多少、拒了多少、等了多久。</p>
+    <div class="btns">
+      <a href="/perm-employer/">查公司</a>
+    </div>
+    <p class="meta num">数据：<span id="perm2"></span></p>
+  </div>
+
+  <div class="card">
+    <h2>广州领馆每月发多少张</h2>
+    <p>走领馆程序的看这里：广州每个月签发的 EB-1、EB-2、EB-3、EB-5 和亲属类移民签证。</p>
+    <div class="btns">
+      <a href="/guangzhou-visa/">看每月数字</a>
+    </div>
+    <p class="meta num">数据：<span id="gz"></span></p>
+  </div>
+
   <section class="prose">
     <h2>先说清楚</h2>
     <ul>
       <li><b>这些是公开数据的算术，不是法律意见。</b>个案怎么办，请找移民律师。</li>
-      <li><b>排队工具不上传任何东西</b>，全在你的浏览器里算。</li>
-      <li><b>每个月更新一次。</b>USCIS 出新的积压表、国务院出新排期表之后就更新。</li>
+      <li><b>大部分工具不上传任何东西</b>，全在你的浏览器里算。只有两个地方会存邮箱，而且是你自己填的时候：解锁分专业对比，和解锁公司 PERM 记录。</li>
+      <li><b>跟着官方数据更新。</b>USCIS 积压表、排期表、劳工部处理时间每月一次，PERM 案例每季度一次。</li>
     </ul>
     <p class="note">数字怎么来的、有哪些算不准的地方，都写在<a href="/method.html">数据和方法</a>里。</p>
   </section>
@@ -59,15 +86,21 @@
 </main>
 
 <script>
-/* 每月更新工具数据后，把这里三行一起改掉。 */
+/* 更新工具数据后，把这里对应的行一起改掉。 */
 const SITE_DATA = {
   inventory: '2026 年 10 月 5 日',
   bulletin: '2026 年 11 月',
-  cases: '2026 年 2 月底到 11 月底的 4,661 个批准案例'
+  cases: '2026 年 2 月底到 11 月底的 4,661 个批准案例',
+  perm1: '劳工部 2026 年 10 月 31 日处理时间 · 2026 财年 171,079 个案例',
+  perm2: '劳工部 2026 财年（2025 年 10 月到 2026 年 9 月）171,079 个案例',
+  gz: '国务院月度报告，2024 年 11 月到 2026 年 2 月'
 };
 document.getElementById('inv').textContent = SITE_DATA.inventory;
 document.getElementById('vb').textContent = SITE_DATA.bulletin;
 document.getElementById('cases').textContent = SITE_DATA.cases;
+document.getElementById('perm1').textContent = SITE_DATA.perm1;
+document.getElementById('perm2').textContent = SITE_DATA.perm2;
+document.getElementById('gz').textContent = SITE_DATA.gz;
 </script>
 </body>
 </html>

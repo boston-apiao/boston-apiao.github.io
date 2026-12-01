@@ -7,7 +7,10 @@
 - `about.html` 关于
 - `privacy.html` 免责声明和隐私
 - `site.css` 这几页共用的样式
+- `perm-timeline/` PERM 进度估算（数据写在 index.html 里的 MONTHLY 和 DOL）
+- `perm-employer/` 公司 PERM 记录（index.html + data.json，data.json 是劳工部披露数据按公司汇总的结果）
+- `guangzhou-visa/` 广州领馆每月签发（数据写在 index.html 里的 RAW）
 
-四个工具在各自的仓库里（eb1-china-queue、eb2-china-queue、eb3-china-queue、niw-eb1-profile），自动挂在这个站点的同名路径下。
+另外四个工具在各自的仓库里（eb1-china-queue、eb2-china-queue、eb3-china-queue、niw-eb1-profile），自动挂在这个站点的同名路径下。
 
 每月更新工具数据后，把 `index.html` 底部 `SITE_DATA` 里的日期一起改掉。
