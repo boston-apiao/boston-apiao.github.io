@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>波士顿阿漂 · 绿卡数据工具</title>
+<meta name="description" content="中国大陆职业移民的免费数据工具：EB-1 / EB-2 / EB-3 的 485 排队位置查询，NIW / EB-1A / EB-1B 批准案例对比。数据来自 USCIS 月度积压表和公开批准案例。">
+<meta property="og:title" content="波士顿阿漂 · 绿卡数据工具">
+<meta property="og:description" content="485 排到哪了、你的引用数在批下来的人里排第几，自己查。">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<main>
+  <header class="site">
+    <a class="brand" href="/">波士顿阿漂 · 绿卡数据工具</a>
+    <nav aria-label="站点"><a href="/" aria-current="page">工具</a><a href="/method.html">数据和方法</a><a href="/about.html">关于</a></nav>
+  </header>
+
+  <p class="kicker">中国大陆 · 职业移民 · 公开数据</p>
+  <h1>绿卡排到哪了，<br>自己查。</h1>
+  <div class="rule"></div>
+  <p class="lede">把 USCIS 每个月公布的积压数据，和几千个公开的批准案例，做成了能直接查的小工具。免费，打开就能用。</p>
+
+  <div class="card">
+    <h2>485 排队位置</h2>
+    <p>输入 Priority Date，看 PD 比你早的还有多少份在排、你在队伍的什么位置、同月 PD 的人清得多快。</p>
+    <div class="btns">
+      <a href="/eb1-china-queue/">EB-1</a>
+      <a href="/eb2-china-queue/">EB-2</a>
+      <a href="/eb3-china-queue/">EB-3</a>
+    </div>
+    <p class="meta num">数据：USCIS <span id="inv"></span>积压表 · 国务院 <span id="vb"></span>排期表</p>
+  </div>
+
+  <div class="card">
+    <h2>NIW / EB-1 批准案例对比</h2>
+    <p>输入引用数和文章数，看你在批下来的人里排第几，可以只和同专业的比。</p>
+    <div class="btns">
+      <a href="/niw-eb1-profile/">开始对比</a>
+    </div>
+    <p class="meta num">数据：<span id="cases"></span></p>
+  </div>
+
+  <section class="prose">
+    <h2>先说清楚</h2>
+    <ul>
+      <li><b>这些是公开数据的算术，不是法律意见。</b>个案怎么办，请找移民律师。</li>
+      <li><b>排队工具不上传任何东西</b>，全在你的浏览器里算。</li>
+      <li><b>每个月更新一次。</b>USCIS 出新的积压表、国务院出新排期表之后就更新。</li>
+    </ul>
+    <p class="note">数字怎么来的、有哪些算不准的地方，都写在<a href="/method.html">数据和方法</a>里。</p>
+  </section>
+
+  <footer>
+    <p>小红书 @波士顿阿漂</p>
+    <p><a href="/method.html">数据和方法</a> · <a href="/about.html">关于</a> · <a href="/privacy.html">免责声明和隐私</a></p>
+  </footer>
+</main>
+
+<script>
+/* 每月更新工具数据后，把这里三行一起改掉。 */
+const SITE_DATA = {
+  inventory: '2026 年 10 月 5 日',
+  bulletin: '2026 年 11 月',
+  cases: '2026 年 2 月底到 11 月底的 4,661 个批准案例'
+};
+document.getElementById('inv').textContent = SITE_DATA.inventory;
+document.getElementById('vb').textContent = SITE_DATA.bulletin;
+document.getElementById('cases').textContent = SITE_DATA.cases;
+</script>
+</body>
+</html>
