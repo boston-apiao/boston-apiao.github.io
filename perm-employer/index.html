@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>查公司的 PERM 记录：办了多少、批了多少、等了多久</title>
+<meta name="description" content="输入公司英文名，看它在 2026 财年办了多少 PERM、批准和拒绝各多少、等了多少天。数据来自美国劳工部公开的 17 万个案例。">
+<meta property="og:title" content="查公司的 PERM 记录">
+<meta property="og:description" content="你公司一年办多少 PERM、批了多少、等了多久。">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#ffffff; --panel:#f5f4f1; --ink:#161616; --ink2:#5c5c5c; --ink3:#767676;
+  --line:#e2e0db; --accent:#d42c22; --bar:#c2c0bb; --bar-on:#161616;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#151515; --panel:#202020; --ink:#f0f0f0; --ink2:#b4b4b4; --ink3:#9a9a9a;
+    --line:#333333; --accent:#ff7466; --bar:#5a5a5a; --bar-on:#f0f0f0;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei","Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6}
+main{max-width:600px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:30px;line-height:1.25;margin:0 0 8px;font-weight:800;letter-spacing:-.5px}
+h2{font-size:19px;margin:0 0 12px;font-weight:800}
+.kicker{font-size:14px;color:var(--ink3);margin:0 0 10px;font-weight:600}
+.rule{width:56px;height:6px;background:var(--accent);margin:16px 0 18px}
+.lede{color:var(--ink2);margin:0 0 22px}
+.num{font-variant-numeric:tabular-nums}
+form{background:var(--panel);padding:18px 16px;border-radius:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:4px;flex:1 1 90px;min-width:0}
+.field label{font-size:13px;color:var(--ink2);font-weight:600}
+input[type=text],input[type=search],input[type=email]{font:inherit;font-size:17px;padding:11px 10px;border:1.5px solid var(--line);border-radius:10px;
+  background:var(--bg);color:var(--ink);width:100%;min-height:48px;-webkit-appearance:none;appearance:none}
+input:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{font-size:13px;color:var(--ink3);margin:10px 0 0}
+.hint.err{color:var(--accent);font-weight:700}
+section{margin-top:26px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.tile{background:var(--panel);border-radius:14px;padding:16px;min-width:0}
+.tile.wide{grid-column:1 / -1}
+.tile .lab{font-size:14px;color:var(--ink2);font-weight:600;margin:0 0 4px}
+.tile .big{font-size:40px;line-height:1.1;font-weight:800;letter-spacing:-1px;margin:0}
+.tile .big.mid{font-size:24px;letter-spacing:-.3px;line-height:1.3;overflow-wrap:anywhere}
+.tile .big small{font-size:17px;font-weight:700;letter-spacing:0;margin-left:4px}
+.tile .sub{font-size:13px;color:var(--ink3);margin:6px 0 0;overflow-wrap:anywhere}
+.lockt{border:1.5px dashed var(--ink3);background:transparent}
+.lockt .lab{font-size:17px;font-weight:800;color:var(--ink)}
+.lockt .lockmsg{margin:4px 0 0;color:var(--ink2);font-size:14.5px}
+#unlock{font:inherit;font-size:17px;font-weight:800;min-height:48px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);cursor:pointer;width:100%}
+#unlock:disabled{opacity:.6}
+.list{list-style:none;padding:0;margin:12px 0 0}
+.list li{margin:0 0 8px}
+.list button{font:inherit;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;
+  padding:12px 14px;min-height:48px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.list button b{font-weight:700;overflow-wrap:anywhere;min-width:0}
+.list button span{color:var(--ink3);font-size:13.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.list button.on{border-color:var(--ink);background:var(--panel)}
+@media (hover:hover){.list button:hover{border-color:var(--ink3)}}
+.split{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:14px 0 6px;background:var(--bar)}
+.split i{display:block;height:100%}
+.split .a{background:var(--bar-on)}
+.split .d{background:var(--accent)}
+.split .w{background:var(--bar)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.legend .a::before{background:var(--bar-on)} .legend .d::before{background:var(--accent)} .legend .w::before{background:var(--bar)}
+.note{font-size:13.5px;color:var(--ink2);margin:10px 0 0}
+ul.plain{padding-left:20px;margin:8px 0 0;color:var(--ink2);font-size:14.5px}
+ul.plain li{margin-bottom:6px}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+footer p{margin:0 0 6px}
+a{color:var(--ink);text-underline-offset:3px}
+[hidden]{display:none !important}
+@media (max-width:380px){.tile .big{font-size:34px} .tile .big.mid{font-size:21px} h1{font-size:26px}}
+.site{display:flex;justify-content:space-between;align-items:center;gap:4px 14px;flex-wrap:wrap;margin:-8px 0 22px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:14px}
+.site .brand{font-weight:800;text-decoration:none;padding:10px 0}
+.site nav{display:flex;gap:16px}
+.site nav a{color:var(--ink2);text-decoration:none;padding:10px 0;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <header class="site">
+    <a class="brand" href="/">波士顿阿漂 · 绿卡数据工具</a>
+    <nav aria-label="站点"><a href="/">工具</a><a href="/method.html">数据和方法</a><a href="/about.html">关于</a></nav>
+  </header>
+  <p class="kicker">PERM 劳工证 · 2026 财年 · 171,079 个案例</p>
+  <h1>查一查<br>你公司的 PERM 记录</h1>
+  <div class="rule"></div>
+  <p class="lede">输入公司的英文名，看它在 2026 财年（2025 年 10 月到 2026 年 9 月）办了多少 PERM、批了多少、等了多久。数据来自美国劳工部公开的案例。</p>
+
+  <form id="f" onsubmit="return false" role="search">
+    <div class="field"><label for="q">公司英文名</label>
+      <input id="q" type="search" inputmode="search" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="比如 Microsoft、Tesla、ByteDance" enterkeyhint="search"></div>
+    <p class="hint" id="qhint">输两个字母以上开始搜。搜索在你的浏览器里完成，不上传。</p>
+  </form>
+
+  <section id="results" aria-live="polite"></section>
+  <section id="detail" aria-live="polite" hidden></section>
+
+  <div id="gate" class="tile lockt" hidden style="margin-top:12px">
+    <p class="lab">想看这家公司批了多少、拒了多少、等了多久？</p>
+    <p class="lockmsg" id="gatelead"></p>
+    <div class="row" style="margin-top:12px">
+      <div class="field" style="flex:2 1 190px"><label for="em">邮箱</label>
+        <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com"></div>
+      <div class="field" style="flex:1 1 100px;justify-content:flex-end"><button type="button" id="unlock">解锁</button></div>
+    </div>
+    <input id="hp" name="pe_check" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+    <p class="hint" id="gatemsg"></p>
+  </div>
+  <div id="detail2" aria-live="polite"></div>
+
+  <section>
+    <h2>所有公司加起来</h2>
+    <div class="tiles" style="margin-top:0">
+      <div class="tile"><p class="lab">批准的占</p><p class="big num" id="allrate"></p><p class="sub" id="allcounts"></p></div>
+      <div class="tile"><p class="lab">批准的案子等了</p><p class="big num" id="alldays"></p><p class="sub">从递交到批准的中位数</p></div>
+    </div>
+    <p class="note">办得最多的公司（点一下直接查）：</p>
+    <ul class="list" id="top"></ul>
+  </section>
+
+  <section>
+    <h2>这些数怎么来的</h2>
+    <ul class="plain">
+      <li><b>数据源</b>：美国劳工部 OFLC 公开的《PERM Disclosure Data FY2026 Q4》，包含 2025 年 10 月 1 日到 2026 年 9 月 30 日之间做出决定的全部 171,079 个 PERM 案例（<a href="https://www.dol.gov/agencies/eta/foreign-labor/performance" rel="noopener">劳工部数据页</a>）。</li>
+      <li><b>只算这一年做出决定的。</b>还在审的、之前年份批的都不在里面。</li>
+      <li><b>公司名是劳工部登记的原样。</b>同一家公司常常用几个法人名字分开登记（比如 Amazon 有好几个），要分别看。只是大小写或后缀（Inc、LLC）不同的，我合并了。</li>
+      <li><b>只收录这一年有 2 个及以上案例的公司</b>，共 14,784 家，覆盖 84% 的案例。只有 1 个案例的公司没收录。</li>
+      <li><b>“批准”</b>包括批准后已过期的（Certified - Expired）。<b>“撤回”</b>是公司自己撤的，原因很多：员工离职、换岗位、重新递交等。</li>
+      <li><b>等待天数</b>：批准的案例从递交到批准的天数，取中位数。<b>工资</b>：批准案例里 offer 工资下限的中位数，统一折成年薪。</li>
+      <li><b>拒绝或撤回多，不一定是公司的问题</b>，也可能和岗位、时间点有关。这些数字只能当参考，不能直接说明一家公司好不好。</li>
+      <li><b>邮箱</b>：只有解锁时填的邮箱会保存，并标记为来自 PERM 工具，用来在数据更新时通知你。你搜了哪家公司不会上传。</li>
+    </ul>
+    <p class="note">这是个人整理的公开数据，不是法律意见。</p>
+  </section>
+
+  <footer>
+    <p>波士顿阿漂 整理 · 劳工部每季度更新数据后跟着更新。想估 PERM 还要等多久，用 <a href="/perm-timeline/">PERM 进度估算</a>。</p>
+    <p><a href="/">全部工具</a> · <a href="/method.html">数据和方法</a> · <a href="/privacy.html">免责声明和隐私</a></p>
+  </footer>
+</main>
+
+<script>
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbwR2oeLW_lJl7z4H1sCftziDyhvbiE_lMOJQTADRp55dHOmTPYUsh7cBS6B9JPMWtUP/exec';
+/* 全部案例的汇总（和 data.json 同一期）。data.json 每行：[公司名, 批准, 拒绝, 撤回, 等待天数中位数, 工资中位数(千美元), 最常见工作州, 最常见职位] */
+const ALL = { total: 171079, approved: 159277, denied: 5615, withdrawn: 6187, medDays: 441, medWageK: 108 };
+const GATE_HINT = '填邮箱解锁，以后在这台设备上查别的公司不用再填。邮箱会保存，用来在数据更新时通知你，不会给别人，随时可以退订。';
+
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm = s => String(s).toUpperCase().replace(/[.,'"`()]/g, '').replace(/\s+/g, ' ').trim();
+const pct = (a, b) => b ? Math.round(1000 * a / b) / 10 : 0;
+
+let ROWS = [], NORM = [], loaded = false, loadErr = false;
+let unlocked = false, current = -1, matches = null, showAll = false;
+try { unlocked = localStorage.getItem('perm_unlocked') === '1'; } catch (e) {}
+
+function search(q){
+  const nq = norm(q);
+  if (nq.length < 2) return null;
+  const toks = nq.split(' ').filter(Boolean);
+  const out = [];
+  for (let i = 0; i < ROWS.length; i++) {
+    const n = NORM[i]; let ok = true;
+    for (let j = 0; j < toks.length; j++) { if (n.indexOf(toks[j]) < 0) { ok = false; break; } }
+    if (ok) out.push(i);
+  }
+  // ROWS 已按案例数从多到少排好；名字以搜索词开头的排前面
+  out.sort((a, b) => ((NORM[a].indexOf(nq) === 0 ? 0 : 1) - (NORM[b].indexOf(nq) === 0 ? 0 : 1)) || (a - b));
+  return out;
+}
+const totalOf = r => r[1] + r[2] + r[3];
+
+function renderResults(){
+  const box = $('results');
+  const q = $('q').value;
+  if (!loaded) {
+    box.innerHTML = loadErr
+      ? '<p class="hint err">数据没加载出来，可能是网络问题。<a href="#" id="retry">点这里重试</a></p>'
+      : (norm(q).length >= 2 ? '<p class="hint">数据加载中…</p>' : '');
+    const rt = $('retry'); if (rt) rt.addEventListener('click', e => { e.preventDefault(); load(); });
+    return;
+  }
+  if (matches === null) { box.innerHTML = ''; return; }
+  if (!matches.length) {
+    box.innerHTML = '<p class="hint err">没找到名字里有 “' + esc(q.trim()) + '” 的公司。</p>'
+      + '<p class="hint">试试只输名字里最特别的一个词（比如 “Bank of America” 输 america bank 也行），或者换成公司的法人全称。这一年只有 1 个案例的公司没有收录。</p>';
+    return;
+  }
+  const lim = showAll ? 200 : 12;
+  let h = '<p class="hint" style="margin-top:0">找到 ' + fmt(matches.length) + ' 家，按案例数从多到少排。点一家看详情。</p><ul class="list">';
+  matches.slice(0, lim).forEach(i => {
+    const r = ROWS[i];
+    h += '<li><button type="button" data-i="' + i + '"' + (i === current ? ' class="on" aria-pressed="true"' : '') + '><b>' + esc(r[0]) + '</b><span>' + fmt(totalOf(r)) + ' 个</span></button></li>';
+  });
+  h += '</ul>';
+  if (matches.length > lim) {
+    h += showAll ? '<p class="hint">只显示前 ' + lim + ' 家，多输几个字母可以缩小范围。</p>'
+                 : '<p class="hint"><a href="#" id="more">显示更多（还有 ' + fmt(matches.length - lim) + ' 家）</a></p>';
+  }
+  box.innerHTML = h;
+  const more = $('more'); if (more) more.addEventListener('click', e => { e.preventDefault(); showAll = true; renderResults(); });
+}
+
+function renderDetail(scroll){
+  const d = $('detail'), d2 = $('detail2'), gate = $('gate');
+  if (current < 0) { d.hidden = true; d.innerHTML = ''; d2.innerHTML = ''; gate.hidden = true; return; }
+  const r = ROWS[current], tot = totalOf(r);
+  let h = '<div class="tiles" style="margin-top:0"><div class="tile wide"><p class="lab">公司</p>'
+    + '<p class="big mid">' + esc(r[0]) + '</p>'
+    + '<p class="sub">2026 财年有 <b class="num">' + fmt(tot) + '</b> 个 PERM 案例做出了决定'
+    + (r[6] ? ' · 最常见的工作地点：' + esc(r[6]) : '')
+    + (r[7] ? ' · 最常见的职位：' + esc(r[7]) : '') + '</p></div></div>';
+  d.innerHTML = h; d.hidden = false;
+
+  if (!unlocked) {
+    $('gatelead').textContent = '这家公司 ' + fmt(tot) + ' 个案例里，批准、拒绝、撤回各多少，批准的等了多少天，工资中位数是多少。';
+    if (!$('gatemsg').classList.contains('err')) $('gatemsg').textContent = GATE_HINT;
+    gate.hidden = false; d2.innerHTML = '';
+  } else {
+    gate.hidden = true;
+    const a = r[1], dn = r[2], w = r[3];
+    let t = '<div class="tiles" style="margin-top:12px">'
+      + '<div class="tile wide"><p class="lab">' + fmt(tot) + ' 个案例的结果</p>'
+      + '<div class="split" aria-hidden="true"><i class="a" style="width:' + (100 * a / tot).toFixed(2) + '%"></i><i class="d" style="width:' + (100 * dn / tot).toFixed(2) + '%"></i><i class="w" style="width:' + (100 * w / tot).toFixed(2) + '%"></i></div>'
+      + '<div class="legend num"><span class="a">批准 ' + fmt(a) + '（' + pct(a, tot) + '%）</span><span class="d">拒绝 ' + fmt(dn) + '（' + pct(dn, tot) + '%）</span><span class="w">撤回 ' + fmt(w) + '（' + pct(w, tot) + '%）</span></div>'
+      + '<p class="sub">所有公司合计：批准 ' + pct(ALL.approved, ALL.total) + '%，拒绝 ' + pct(ALL.denied, ALL.total) + '%，撤回 ' + pct(ALL.withdrawn, ALL.total) + '%。' + (tot < 10 ? '这家公司案例少，比例看个大概就行。' : '') + '</p></div>';
+    t += '<div class="tile"><p class="lab">批准的案子等了</p>'
+      + (r[4] == null ? '<p class="big mid">算不出</p><p class="sub">这一年没有批准的案例</p>'
+                      : '<p class="big num">' + fmt(r[4]) + '<small>天</small></p><p class="sub">中位数。所有公司是 ' + ALL.medDays + ' 天</p>') + '</div>';
+    t += '<div class="tile"><p class="lab">工资中位数</p>'
+      + (r[5] == null ? '<p class="big mid">算不出</p><p class="sub">没有可用的工资数据</p>'
+                      : '<p class="big num">$' + fmt(r[5]) + '<small>k</small></p><p class="sub">offer 工资下限，折成年薪。所有公司是 $' + ALL.medWageK + 'k</p>') + '</div>';
+    t += '</div><p class="note">等待天数和公司关系不大，主要看是哪个月递交的：这一年劳工部的处理时间从 500 天降到了 300 天。想估自己的，用 <a href="/perm-timeline/">PERM 进度估算</a>。</p>';
+    d2.innerHTML = t;
+  }
+  if (scroll) { try { d.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+}
+
+function pick(i){ current = i; renderResults(); renderTop(); renderDetail(true); }
+
+function renderTop(){
+  if (!loaded) { $('top').innerHTML = ''; return; }
+  let h = '';
+  for (let i = 0; i < Math.min(12, ROWS.length); i++) {
+    const r = ROWS[i];
+    h += '<li><button type="button" data-i="' + i + '"' + (i === current ? ' class="on" aria-pressed="true"' : '') + '><b>' + esc(r[0]) + '</b><span>' + fmt(totalOf(r)) + ' 个</span></button></li>';
+  }
+  $('top').innerHTML = h;
+}
+
+let timer = 0;
+function onQuery(){
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    showAll = false;
+    matches = loaded ? search($('q').value) : null;
+    if (matches && current >= 0 && matches.indexOf(current) < 0) { current = -1; renderDetail(false); }
+    if (matches === null && current >= 0 && $('q').value.trim() === '') { /* 清空搜索框时保留当前公司 */ }
+    renderResults();
+  }, 120);
+}
+
+async function load(){
+  loadErr = false; renderResults();
+  try {
+    const res = await fetch('data.json');
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    ROWS = data.rows; NORM = ROWS.map(r => norm(r[0])); loaded = true;
+    matches = search($('q').value);
+    renderResults(); renderTop();
+  } catch (e) { loadErr = true; renderResults(); }
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest ? e.target.closest('button[data-i]') : null;
+  if (b) pick(+b.getAttribute('data-i'));
+});
+$('q').addEventListener('input', onQuery);
+$('q').addEventListener('search', onQuery);
+$('em').addEventListener('input', () => { const m = $('gatemsg'); if (m.classList.contains('err')) { m.classList.remove('err'); m.textContent = GATE_HINT; } });
+$('unlock').addEventListener('click', async () => {
+  const em = $('em').value.trim(), msg = $('gatemsg'), btn = $('unlock');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)) { msg.textContent = '邮箱格式不对，再看一眼。'; msg.classList.add('err'); $('em').focus(); return; }
+  if (btn.disabled) return;
+  btn.disabled = true; btn.textContent = '提交中…';
+  // Google 在有些网络下连不上：最多等 4 秒，不管成没成都让看
+  const body = new URLSearchParams({ email: em, cat: 'PERM', field: '公司查询', website: $('hp').value });
+  const req = fetch(ENDPOINT, { method: 'POST', mode: 'no-cors', body, keepalive: true }).catch(() => {});
+  await Promise.race([req, new Promise(r => setTimeout(r, 4000))]);
+  unlocked = true;
+  try { localStorage.setItem('perm_unlocked', '1'); } catch (e) {}
+  btn.disabled = false; btn.textContent = '解锁';
+  renderDetail(true);
+});
+$('em').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('unlock').click(); } });
+
+$('allrate').innerHTML = pct(ALL.approved, ALL.total) + '<small>%</small>';
+$('allcounts').textContent = '批准 ' + fmt(ALL.approved) + '，拒绝 ' + fmt(ALL.denied) + '（' + pct(ALL.denied, ALL.total) + '%），撤回 ' + fmt(ALL.withdrawn) + '（' + pct(ALL.withdrawn, ALL.total) + '%）';
+$('alldays').innerHTML = ALL.medDays + '<small>天</small>';
+load();
+</script>
+</body>
+</html>
