@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PERM 还要等多久：按递交月份估算</title>
+<meta name="description" content="输入 PERM 递交月份，用美国劳工部公开的 17 万个案例和最新处理天数，估算大概什么时候批。">
+<meta property="og:title" content="PERM 还要等多久">
+<meta property="og:description" content="PERM 从等 500 天降到了 300 天。输入递交月份，看大概什么时候轮到你。">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#ffffff; --panel:#f5f4f1; --ink:#161616; --ink2:#5c5c5c; --ink3:#767676;
+  --line:#e2e0db; --accent:#d42c22; --bar:#c2c0bb; --bar-on:#161616; --ok:#1f6f3d; --okbg:#e6f2ea;
+  --warnbg:#fbefd9; --warn:#7a4b00; --waitbg:#ececec; --wait:#444444;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#151515; --panel:#202020; --ink:#f0f0f0; --ink2:#b4b4b4; --ink3:#9a9a9a;
+    --line:#333333; --accent:#ff7466; --bar:#5a5a5a; --bar-on:#f0f0f0; --ok:#7fd49c; --okbg:#1b3324;
+    --warnbg:#3a2c10; --warn:#f0c574; --waitbg:#2c2c2c; --wait:#cfcfcf;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei","Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6}
+main{max-width:600px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:30px;line-height:1.25;margin:0 0 8px;font-weight:800;letter-spacing:-.5px}
+h2{font-size:19px;margin:0 0 12px;font-weight:800}
+.kicker{font-size:14px;color:var(--ink3);margin:0 0 10px;font-weight:600}
+.rule{width:56px;height:6px;background:var(--accent);margin:16px 0 18px}
+.lede{color:var(--ink2);margin:0 0 22px}
+.num{font-variant-numeric:tabular-nums}
+form{background:var(--panel);padding:18px 16px;border-radius:14px}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:800;padding:0;margin-bottom:10px;font-size:17px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:4px;flex:1 1 90px;min-width:0}
+.field label{font-size:13px;color:var(--ink2);font-weight:600}
+select,input[type=number]{font:inherit;font-size:17px;padding:11px 10px;border:1.5px solid var(--line);border-radius:10px;
+  background:var(--bg);color:var(--ink);width:100%;min-height:48px}
+select:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{font-size:13px;color:var(--ink3);margin:10px 0 0}
+section{margin-top:26px}
+.badge{display:inline-block;font-weight:800;font-size:15px;padding:6px 12px;border-radius:999px}
+.badge.done{background:var(--okbg);color:var(--ok)}
+.badge.now{background:var(--warnbg);color:var(--warn)}
+.badge.wait{background:var(--waitbg);color:var(--wait)}
+.statusline{margin:10px 0 0;color:var(--ink2)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.tile{background:var(--panel);border-radius:14px;padding:16px;min-width:0}
+.tile.wide{grid-column:1 / -1}
+.tile .lab{font-size:14px;color:var(--ink2);font-weight:600;margin:0 0 4px}
+.tile .big{font-size:40px;line-height:1.1;font-weight:800;letter-spacing:-1px;margin:0}
+.tile .big.mid{font-size:28px;letter-spacing:-.5px;line-height:1.25}
+.tile .big.sm{font-size:22px;letter-spacing:-.3px;line-height:1.3}
+.tile .big small{font-size:17px;font-weight:700;letter-spacing:0;margin-left:4px}
+.tile .sub{font-size:13px;color:var(--ink3);margin:6px 0 0}
+.meter{position:relative;height:14px;background:var(--bar);border-radius:7px;margin:14px 0 6px;overflow:hidden}
+.meter i{position:absolute;left:0;top:0;bottom:0;background:var(--bar-on);border-radius:7px 0 0 7px}
+.meterlab{display:flex;justify-content:space-between;font-size:12px;color:var(--ink3)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--ink2);font-weight:700}
+.note{font-size:13.5px;color:var(--ink2);margin:10px 0 0}
+.chartwrap{margin-top:8px}
+.chart{display:flex;align-items:flex-end;gap:4px;height:176px;border-bottom:1.5px solid var(--ink3);padding-top:20px}
+.chart button{flex:1 1 0;min-width:0;border:0;padding:0;margin:0;background:var(--bar);border-radius:3px 3px 0 0;cursor:pointer}
+.chart button.est{background:repeating-linear-gradient(135deg,var(--bar) 0 4px,transparent 4px 7px);border:1.5px solid var(--bar);border-bottom:0}
+.chart button.sel{background:var(--bar-on)}
+.chart button.est.sel{background:repeating-linear-gradient(135deg,var(--bar-on) 0 4px,transparent 4px 7px);border-color:var(--bar-on)}
+.chart button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.xlab{display:flex;gap:4px;font-size:11px;color:var(--ink3);margin-top:4px}
+.xlab span{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap}
+.xlab span.yr{font-weight:800;color:var(--ink2)}
+.readout{font-size:14.5px;margin:10px 0 0;min-height:44px;font-weight:600}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+ul.plain{padding-left:20px;margin:8px 0 0;color:var(--ink2);font-size:14.5px}
+ul.plain li{margin-bottom:6px}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+footer p{margin:0 0 6px}
+a{color:var(--ink);text-underline-offset:3px}
+[hidden]{display:none !important}
+@media (max-width:380px){.tile .big{font-size:34px} .tile .big.mid{font-size:24px} .tile .big.sm{font-size:19px} h1{font-size:26px}}
+.site{display:flex;justify-content:space-between;align-items:center;gap:4px 14px;flex-wrap:wrap;margin:-8px 0 22px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:14px}
+.site .brand{font-weight:800;text-decoration:none;padding:10px 0}
+.site nav{display:flex;gap:16px}
+.site nav a{color:var(--ink2);text-decoration:none;padding:10px 0;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <header class="site">
+    <a class="brand" href="/">波士顿阿漂 · 绿卡数据工具</a>
+    <nav aria-label="站点"><a href="/">工具</a><a href="/method.html">数据和方法</a><a href="/about.html">关于</a></nav>
+  </header>
+  <p class="kicker">PERM 劳工证 · 劳工部处理进度</p>
+  <h1>你的 PERM<br>还要等多久？</h1>
+  <div class="rule"></div>
+  <p class="lede">输入 PERM 递交的月份，用劳工部公开的 17 万个案例和最新公布的处理天数，估算大概什么时候批。</p>
+
+  <form id="f" onsubmit="return false">
+    <fieldset>
+      <legend>PERM 递交日期（ETA-9089）</legend>
+      <div class="row">
+        <div class="field"><label for="y">年</label>
+          <select id="y"></select></div>
+        <div class="field"><label for="m">月</label>
+          <select id="m"></select></div>
+        <div class="field"><label for="d">日（可不填）</label>
+          <input id="d" type="number" inputmode="numeric" min="1" max="31" placeholder="15"></div>
+      </div>
+      <p class="hint">还没递交也可以填计划的月份。全部在你的浏览器里算，不上传、不保存任何信息。</p>
+    </fieldset>
+  </form>
+
+  <section id="out" aria-live="polite"></section>
+
+  <section>
+    <h2>批下来的案子，等了多少天</h2>
+    <p class="note" style="margin-top:0">每个月批准的 PERM，从递交到批准的天数（中位数）。点柱子看细节。</p>
+    <div class="chartwrap">
+      <div class="chart" id="chart" role="group" aria-label="每月批准案例的等待天数中位数"></div>
+      <div class="xlab" id="xlab" aria-hidden="true"></div>
+      <p class="readout num" id="readout"></p>
+    </div>
+    <details>
+      <summary>看每个月批准、拒绝、撤回的数量</summary>
+      <div style="overflow-x:auto"><table id="tbl"></table></div>
+    </details>
+  </section>
+
+  <section>
+    <h2>PERM 之前的那一步：PWD</h2>
+    <div class="tiles" style="margin-top:0">
+      <div class="tile"><p class="lab">PWD 现在发到</p>
+        <p class="big sm num" id="pwd1"></p>
+        <p class="sub">这个月份申请的（用 OEWS 工资数据的）</p></div>
+      <div class="tile"><p class="lab">不用 OEWS 数据的</p>
+        <p class="big sm num" id="pwd2"></p>
+        <p class="sub" id="pwdasof"></p></div>
+    </div>
+    <p class="note">完整的顺序是：先申请 PWD（现行工资认定），拿到后招聘至少两个月，再递 PERM。按现在的速度，PWD 大约 2 到 3 个月，PERM 大约 10 个月。</p>
+  </section>
+
+  <section>
+    <h2>这些数怎么来的</h2>
+    <ul class="plain">
+      <li><b>两个数据源，都是劳工部的</b>：一是 OFLC 公开的 2026 财年 PERM 案例数据（2025 年 10 月到 2026 年 9 月做出决定的 171,079 个案例，逐个算了从递交到决定的天数）；二是劳工部 FLAG 网站每月更新的处理时间（<a href="https://flag.dol.gov/processingtimes" rel="noopener">flag.dol.gov/processingtimes</a>）。</li>
+      <li><b>最新一期</b>：<span id="asof1"></span>，劳工部公布最近 30 天做出决定的案子平均用了 <span id="a30"></span> 天，最近 90 天平均 <span id="a90"></span> 天，最近 180 天平均 <span id="a180"></span> 天。图上最后一根斜纹柱子用的是这个 30 天平均数，和前面的中位数不是同一种算法，只能大致对比。</li>
+      <li><b>“最晚”</b>是按现在的平均天数算：递交日加 <span id="a30b"></span> 天。</li>
+      <li><b>“最早”</b>是一个假设：处理时间继续变短，每个月再快 15 天，最快到 180 天为止。过去半年每个月快了 30 多天，但其中一部分是因为 2025 年 10 月政府停摆、那个月几乎没人递交，所以这里只按一半算。这个假设可能不成立。</li>
+      <li><b>只算正常审理的案子。</b>被抽查（audit）的要另外多等很久，这里估不了。劳工部说抽查的案子占比很小，没有单独公布天数。</li>
+      <li><b>2025 年 10 月递交的案子特别少</b>，当时联邦政府停摆，劳工部系统关闭。</li>
+      <li>“已经批了多少份”只统计 2025 年 10 月到 2026 年 9 月之间批准的，包括批准后过期的。</li>
+      <li>劳工部以前每月公布“正在审哪个月递交的案子”，2026 年 10 月起改成了公布平均天数。</li>
+    </ul>
+    <p class="note">这是个人整理的公开数据，不是法律意见，也不是对你个案的预测。个案进度请让公司或律师在 FLAG 系统里查。</p>
+  </section>
+
+  <footer>
+    <p>波士顿阿漂 整理 · 劳工部每月更新后跟着更新。想查公司的 PERM 记录，用<a href="/perm-employer/">公司 PERM 查询</a>。</p>
+    <p><a href="/">全部工具</a> · <a href="/method.html">数据和方法</a> · <a href="/privacy.html">免责声明和隐私</a></p>
+  </footer>
+</main>
+
+<script>
+/* ============ DATA ============
+   MONTHLY：按决定月份统计（OFLC PERM Disclosure Data FY2026 Q4）。
+   [批准, 拒绝, 撤回, 天数 p25, 中位数, p75, 主要递交月份]   天数只算批准的案子。
+   更新：下一期披露数据出来后往后加月份；每月改 DOL 这一段。 */
+const MONTHLY = {
+  '2025-11': [7863, 241, 788, 484, 495, 504, '2024-07'],
+  '2025-12': [8335, 296, 568, 493, 501, 510, '2024-07'],
+  '2026-01': [11922, 363, 559, 503, 511, 520, '2024-08'],
+  '2026-02': [13448, 450, 438, 492, 502, 511, '2024-10'],
+  '2026-03': [13647, 445, 579, 493, 497, 504, '2024-11'],
+  '2026-04': [13946, 606, 451, 476, 485, 488, '2024-12'],
+  '2026-05': [16676, 581, 550, 429, 441, 455, '2025-02'],
+  '2026-06': [18179, 608, 688, 385, 398, 409, '2025-05'],
+  '2026-07': [17551, 795, 606, 357, 369, 376, '2025-07'],
+  '2026-08': [19867, 611, 490, 329, 334, 346, '2025-09'],
+  '2026-09': [17842, 619, 450, 296, 302, 305, '2025-11']
+};
+/* 劳工部 FLAG 处理时间页面，每月更新 */
+const DOL = { asof: '2026-10-31', avg30: 300, avg90: 315, avg180: 360,
+              pwdOews: '2026-08', pwdNonOews: '2026-07' };
+/* 按递交月份：2026 财年里已经批准的份数（约数） */
+const FILED = {
+  '2024-06': 1876, '2024-07': 10724, '2024-08': 11686, '2024-09': 10838, '2024-10': 11891,
+  '2024-11': 9546, '2024-12': 9440, '2025-01': 5962, '2025-02': 6197, '2025-03': 6714,
+  '2025-04': 7421, '2025-05': 7974, '2025-06': 9244, '2025-07': 9016, '2025-08': 9060,
+  '2025-09': 12903, '2025-10': 268, '2025-11': 12834, '2025-12': 4097
+};
+const DATA_THROUGH = '2026-09';     // 披露数据截止的决定月份
+const SHRINK_PER_MONTH = 15;        // “最早”假设：每月再快多少天
+const FLOOR_DAYS = 180;             // “最早”假设：最快到多少天
+
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const DAY = 86400000;
+const parseD = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d || 1); };
+const addDays = (dt, n) => new Date(dt.getFullYear(), dt.getMonth(), dt.getDate() + n);
+const diffDays = (a, b) => Math.round((Date.UTC(a.getFullYear(), a.getMonth(), a.getDate()) - Date.UTC(b.getFullYear(), b.getMonth(), b.getDate())) / DAY);
+const cnMonthKey = k => { const [y, m] = k.split('-'); return y + ' 年 ' + (+m) + ' 月'; };
+const cnMonth = dt => dt.getFullYear() + ' 年 ' + (dt.getMonth() + 1) + ' 月';
+const cnDate = dt => dt.getFullYear() + ' 年 ' + (dt.getMonth() + 1) + ' 月 ' + dt.getDate() + ' 日';
+const keyOf = dt => dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
+const monthsBetween = (a, b) => { const [ay, am] = a.split('-').map(Number), [by, bm] = b.split('-').map(Number); return (ay - by) * 12 + (am - bm); };
+const daysInMonth = (y, m) => new Date(y, m, 0).getDate();
+
+const ASOF = parseD(DOL.asof);
+const FRONTIER = addDays(ASOF, -DOL.avg30);   // 现在批的案子，平均是这一天前后递的
+const FRONTIER_KEY = keyOf(FRONTIER);
+
+/* “最早”：处理天数从 asof 起每月减 SHRINK，最低 FLOOR；求最早满足 等待天数 >= 当时处理天数 的那一天 */
+function earliest(filed){
+  for (let n = FLOOR_DAYS; n <= DOL.avg30; n++) {
+    const d = addDays(filed, n);
+    const monthsOut = Math.max(0, diffDays(d, ASOF) / 30.44);
+    const lag = Math.max(FLOOR_DAYS, DOL.avg30 - SHRINK_PER_MONTH * monthsOut);
+    if (n >= lag) return d;
+  }
+  return addDays(filed, DOL.avg30);
+}
+
+function compute(){
+  const y = +$('y').value, m = +$('m').value;
+  let d = parseInt($('d').value, 10);
+  const dim = daysInMonth(y, m);
+  const dayGiven = !(isNaN(d) || d < 1);
+  if (!dayGiven) d = 15;
+  if (d > dim) d = dim;
+  const filed = new Date(y, m - 1, d);
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  const key = keyOf(filed);
+  const waited = diffDays(today, filed);
+  const late = addDays(filed, DOL.avg30);
+  let early = earliest(filed);
+  const behind = monthsBetween(FRONTIER_KEY, key);   // >0：比现在批的月份早
+  let status = behind >= 2 ? 'done' : behind >= 0 ? 'now' : 'wait';
+  if (waited < 0) status = 'plan';
+  return { y, m, d, dayGiven, filed, today, key, waited, late, early, behind, status, filedCount: FILED[key] };
+}
+
+function render(){
+  const r = compute();
+  let h = '';
+  const filedTxt = r.dayGiven ? cnDate(r.filed) : cnMonth(r.filed);
+  if (r.status === 'done') {
+    h += '<span class="badge done">同月递交的，大部分已经批了</span>'
+      + '<p class="statusline">劳工部现在批的主要是 ' + esc(cnMonth(FRONTIER)) + '前后递交的案子，' + esc(filedTxt) + ' 比这早了 ' + r.behind + ' 个月。</p>';
+  } else if (r.status === 'now') {
+    h += '<span class="badge now">差不多轮到你这个月份了</span>'
+      + '<p class="statusline">劳工部现在批的主要是 ' + esc(cnMonth(FRONTIER)) + '前后递交的案子，和你的递交月份差不多。</p>';
+  } else if (r.status === 'plan') {
+    h += '<span class="badge wait">还没递交</span>'
+      + '<p class="statusline">下面按 ' + esc(filedTxt) + ' 递交来估算。</p>';
+  } else {
+    h += '<span class="badge wait">还在排队</span>'
+      + '<p class="statusline">劳工部现在批的主要是 ' + esc(cnMonth(FRONTIER)) + '前后递交的案子，还差 ' + (-r.behind) + ' 个月才到 ' + esc(cnMonth(r.filed)) + '。</p>';
+  }
+
+  h += '<div class="tiles">';
+  if (r.status !== 'plan') {
+    h += '<div class="tile"><p class="lab">已经等了</p>'
+      + '<p class="big num">' + fmt(r.waited) + '<small>天</small></p>'
+      + '<p class="sub">从 ' + esc(filedTxt) + ' 算到今天</p></div>';
+  } else {
+    h += '<div class="tile"><p class="lab">离递交还有</p>'
+      + '<p class="big num">' + fmt(-r.waited) + '<small>天</small></p>'
+      + '<p class="sub">计划 ' + esc(filedTxt) + ' 递交</p></div>';
+  }
+  h += '<div class="tile"><p class="lab">现在批一个案子平均要</p>'
+    + '<p class="big num">' + DOL.avg30 + '<small>天</small></p>'
+    + '<p class="sub">劳工部 ' + esc(cnDate(ASOF)) + ' 公布，最近 30 天的平均</p></div>';
+
+  if (r.status === 'done') {
+    h += '<div class="tile wide"><p class="lab">' + esc(cnMonth(r.filed)) + ' 递交的案子</p>';
+    if (r.filedCount) {
+      h += '<p class="big mid num">已经批了约 ' + fmt(r.filedCount) + ' 份</p>'
+        + '<p class="sub">只统计 2025 年 10 月到 ' + esc(cnMonthKey(DATA_THROUGH)) + '之间批准的。</p>';
+    } else {
+      h += '<p class="big mid">大部分在 2025 年 10 月之前就批了</p>'
+        + '<p class="sub">这里的数据从 2025 年 10 月开始，更早批的没统计。</p>';
+    }
+    h += '<p class="sub">如果你的还没有结果，常见原因是被抽查（audit）或者在补材料。可以请公司或律师在 FLAG 系统里看案子状态。</p></div>';
+  } else {
+    const lateIsPast = diffDays(r.late, r.today) <= 0;
+    let e = r.early; if (diffDays(e, r.today) < 0) e = r.today;
+    const sameMonth = keyOf(e) === keyOf(r.late);
+    h += '<div class="tile wide"><p class="lab">预计批下来的时间</p>';
+    if (lateIsPast) {
+      h += '<p class="big mid">按平均天数，应该已经轮到了</p>'
+        + '<p class="sub">递交后第 ' + DOL.avg30 + ' 天是 ' + esc(cnDate(r.late)) + '，已经过了。平均数前后有浮动，再等几周没消息可以请律师查一下状态。</p>';
+    } else {
+      h += '<p class="big mid num">' + (sameMonth ? esc(cnMonth(r.late)) + '前后' : esc(cnMonth(e)) + ' 到 ' + esc(cnMonth(r.late))) + '</p>'
+        + '<p class="sub">最晚：按现在的 ' + DOL.avg30 + ' 天算，是 ' + esc(cnDate(r.late)) + '。最早：假设处理速度继续加快。两个都是估算，说明在下面。</p>';
+      const total = DOL.avg30, done = Math.max(0, Math.min(total, r.waited));
+      h += '<div class="meter" aria-hidden="true"><i style="width:' + (100 * done / total).toFixed(1) + '%"></i></div>'
+        + '<div class="meterlab"><span>递交</span><span>' + (r.waited > 0 ? '已过 ' + Math.round(100 * done / total) + '%' : '') + '</span><span>第 ' + total + ' 天</span></div>';
+    }
+    h += '</div>';
+  }
+  h += '</div>';
+  $('out').innerHTML = h;
+}
+
+/* ---------- 图 ---------- */
+const MK = Object.keys(MONTHLY).sort();
+const BARS = MK.map(k => ({ key: k, days: MONTHLY[k][4], est: false })).concat([{ key: keyOf(ASOF), days: DOL.avg30, est: true }]);
+let selBar = BARS.length - 2;
+
+function drawChart(){
+  const max = Math.max(...BARS.map(b => b.days));
+  const chart = $('chart'), xlab = $('xlab');
+  chart.innerHTML = ''; xlab.innerHTML = '';
+  BARS.forEach((b, i) => {
+    const el = document.createElement('button');
+    el.type = 'button';
+    if (b.est) el.className = 'est';
+    el.style.height = Math.max(2, Math.round(b.days / max * 150)) + 'px';
+    el.setAttribute('aria-label', cnMonthKey(b.key) + '，' + b.days + ' 天');
+    el.addEventListener('click', () => { selBar = i; markBar(); });
+    chart.appendChild(el);
+    const s = document.createElement('span');
+    const mm = +b.key.slice(5);
+    if (mm === 1) { s.textContent = b.key.slice(2, 4) + '年'; s.className = 'yr'; }
+    else if (i === 0) { s.textContent = mm + '月'; s.className = 'yr'; }
+    else s.textContent = mm;
+    xlab.appendChild(s);
+  });
+  markBar();
+}
+function markBar(){
+  const bs = $('chart').children;
+  for (let i = 0; i < bs.length; i++) bs[i].classList.toggle('sel', i === selBar);
+  const b = BARS[selBar];
+  if (b.est) {
+    $('readout').textContent = cnMonthKey(b.key) + '：劳工部公布最近 30 天平均 ' + b.days + ' 天（平均数，不是中位数）。';
+  } else {
+    const r = MONTHLY[b.key];
+    $('readout').textContent = cnMonthKey(b.key) + '批准 ' + fmt(r[0]) + ' 份，中位数等了 ' + r[4] + ' 天，中间一半在 ' + r[3] + ' 到 ' + r[5] + ' 天之间。批的主要是 ' + cnMonthKey(r[6]) + '递交的。';
+  }
+}
+function drawTable(){
+  let h = '<tr><th>决定月份</th><th>批准</th><th>拒绝</th><th>撤回</th><th>拒绝占比</th></tr>';
+  for (let i = MK.length - 1; i >= 0; i--) {
+    const r = MONTHLY[MK[i]], tot = r[0] + r[1] + r[2];
+    h += '<tr><td>' + MK[i] + '</td><td>' + fmt(r[0]) + '</td><td>' + fmt(r[1]) + '</td><td>' + fmt(r[2]) + '</td><td>' + (100 * r[1] / tot).toFixed(1) + '%</td></tr>';
+  }
+  $('tbl').innerHTML = h;
+}
+
+/* ---------- 初始化 ---------- */
+(function init(){
+  const now = new Date();
+  const ys = $('y'), ms = $('m');
+  for (let y = now.getFullYear() + 1; y >= 2024; y--) { const o = document.createElement('option'); o.value = y; o.textContent = y; ys.appendChild(o); }
+  for (let m = 1; m <= 12; m++) { const o = document.createElement('option'); o.value = m; o.textContent = m + ' 月'; ms.appendChild(o); }
+  // 默认：现在批的月份往后 4 个月，方便看到一个还在排队的例子
+  const def = new Date(FRONTIER.getFullYear(), FRONTIER.getMonth() + 4, 15);
+  ys.value = def.getFullYear(); ms.value = def.getMonth() + 1;
+  $('pwd1').textContent = cnMonthKey(DOL.pwdOews);
+  $('pwd2').textContent = cnMonthKey(DOL.pwdNonOews);
+  $('pwdasof').textContent = '劳工部 ' + cnDate(ASOF) + ' 公布';
+  $('asof1').textContent = cnDate(ASOF);
+  $('a30').textContent = DOL.avg30; $('a30b').textContent = DOL.avg30; $('a90').textContent = DOL.avg90; $('a180').textContent = DOL.avg180;
+  ['y','m','d'].forEach(id => { $(id).addEventListener('input', render); $(id).addEventListener('change', render); });
+  drawChart(); drawTable(); render();
+})();
+</script>
+</body>
+</html>
