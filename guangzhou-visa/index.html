@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>广州领事馆每个月发多少张移民签证</title>
+<meta name="description" content="美国驻广州总领事馆每月签发的移民签证数量：EB-1、EB-2、EB-3、EB-5 和亲属类，按月对比。数据来自美国国务院月度报告。">
+<meta property="og:title" content="广州领事馆每个月发多少张移民签证">
+<meta property="og:description" content="EB-1、EB-2、EB-3、EB-5 和亲属类，按月看。">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#ffffff; --panel:#f5f4f1; --ink:#161616; --ink2:#5c5c5c; --ink3:#767676;
+  --line:#e2e0db; --accent:#d42c22; --bar:#c2c0bb; --bar-on:#161616;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#151515; --panel:#202020; --ink:#f0f0f0; --ink2:#b4b4b4; --ink3:#9a9a9a;
+    --line:#333333; --accent:#ff7466; --bar:#5a5a5a; --bar-on:#f0f0f0;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei","Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6}
+main{max-width:600px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:30px;line-height:1.25;margin:0 0 8px;font-weight:800;letter-spacing:-.5px}
+h2{font-size:19px;margin:0 0 12px;font-weight:800}
+.kicker{font-size:14px;color:var(--ink3);margin:0 0 10px;font-weight:600}
+.rule{width:56px;height:6px;background:var(--accent);margin:16px 0 18px}
+.lede{color:var(--ink2);margin:0 0 22px}
+.num{font-variant-numeric:tabular-nums}
+form{background:var(--panel);padding:18px 16px;border-radius:14px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:13px;color:var(--ink2);font-weight:600}
+select{font:inherit;font-size:17px;padding:11px 10px;border:1.5px solid var(--line);border-radius:10px;
+  background:var(--bg);color:var(--ink);width:100%;min-height:48px}
+select:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{font-size:13px;color:var(--ink3);margin:10px 0 0}
+section{margin-top:26px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.tile{background:var(--panel);border-radius:14px;padding:16px;min-width:0}
+.tile.wide{grid-column:1 / -1}
+.tile .lab{font-size:14px;color:var(--ink2);font-weight:600;margin:0 0 4px}
+.tile .big{font-size:40px;line-height:1.1;font-weight:800;letter-spacing:-1px;margin:0}
+.tile .big small{font-size:17px;font-weight:700;letter-spacing:0;margin-left:4px}
+.tile .sub{font-size:13px;color:var(--ink3);margin:6px 0 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:13px;color:var(--ink2);font-weight:700}
+.note{font-size:13.5px;color:var(--ink2);margin:10px 0 0}
+.callout{background:var(--panel);border-left:4px solid var(--accent);padding:12px 14px;border-radius:0 12px 12px 0;font-size:14.5px;margin-top:14px;color:var(--ink2)}
+.callout b{color:var(--ink)}
+.chartwrap{margin-top:8px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:176px;border-bottom:1.5px solid var(--ink3);padding-top:20px}
+.chart button{flex:1 1 0;min-width:0;border:0;padding:0;margin:0;background:var(--bar);border-radius:3px 3px 0 0;cursor:pointer}
+.chart button.sel{background:var(--bar-on)}
+.chart button:focus-visible{background:var(--accent);outline:none}
+@media (hover:hover){.chart button:hover{background:var(--accent)}}
+.xlab{display:flex;gap:3px;font-size:11px;color:var(--ink3);margin-top:4px}
+.xlab span{flex:1 1 0;min-width:0;text-align:center;overflow:visible;white-space:nowrap}
+.xlab span.yr{font-weight:800;color:var(--ink2)}
+.readout{font-size:15px;margin:10px 0 0;min-height:24px;font-weight:700}
+details{margin-top:12px}
+summary{cursor:pointer;font-weight:700;padding:10px 0;min-height:44px}
+ul.plain{padding-left:20px;margin:8px 0 0;color:var(--ink2);font-size:14.5px}
+ul.plain li{margin-bottom:6px}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+footer p{margin:0 0 6px}
+a{color:var(--ink);text-underline-offset:3px}
+[hidden]{display:none !important}
+@media (max-width:380px){.tile .big{font-size:34px} h1{font-size:26px}}
+.site{display:flex;justify-content:space-between;align-items:center;gap:4px 14px;flex-wrap:wrap;margin:-8px 0 22px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:14px}
+.site .brand{font-weight:800;text-decoration:none;padding:10px 0}
+.site nav{display:flex;gap:16px}
+.site nav a{color:var(--ink2);text-decoration:none;padding:10px 0;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <header class="site">
+    <a class="brand" href="/">波士顿阿漂 · 绿卡数据工具</a>
+    <nav aria-label="站点"><a href="/">工具</a><a href="/method.html">数据和方法</a><a href="/about.html">关于</a></nav>
+  </header>
+  <p class="kicker">美国驻广州总领事馆 · 移民签证 · 每月签发</p>
+  <h1>广州每个月<br>发多少张移民签证？</h1>
+  <div class="rule"></div>
+  <p class="lede">在中国大陆走领馆程序拿绿卡，面谈和发签证都在广州。这里是美国国务院每月公布的广州签发数量，按类别分开看。</p>
+
+  <form onsubmit="return false">
+    <div class="field"><label for="grp">类别</label>
+      <select id="grp">
+        <optgroup label="职业类">
+          <option value="eb1">EB-1</option>
+          <option value="eb2">EB-2</option>
+          <option value="eb3">EB-3（技术工人和专业人员）</option>
+          <option value="ew">EW（EB-3 非技术劳工）</option>
+          <option value="eb5">EB-5 投资移民</option>
+          <option value="eball">职业类合计</option>
+        </optgroup>
+        <optgroup label="亲属类">
+          <option value="sp">公民配偶（IR1 / CR1）</option>
+          <option value="par">公民父母（IR5）</option>
+          <option value="ch">公民未成年子女（IR2 / CR2）</option>
+          <option value="f1">F1</option>
+          <option value="f2a">F2A</option>
+          <option value="f2b">F2B</option>
+          <option value="f3">F3</option>
+          <option value="f4">F4</option>
+        </optgroup>
+      </select></div>
+    <p class="hint">每张签证算一个人，主申请人和配偶子女都算在内。</p>
+  </form>
+
+  <section id="out" aria-live="polite"></section>
+
+  <section>
+    <h2 id="charttitle">每个月的签发数量</h2>
+    <p class="note" style="margin-top:0">点柱子看数字。</p>
+    <div class="chartwrap">
+      <div class="chart" id="chart" role="group" aria-label="每月签发数量"></div>
+      <div class="xlab" id="xlab" aria-hidden="true"></div>
+      <p class="readout num" id="readout"></p>
+    </div>
+    <div class="callout" id="gap"></div>
+  </section>
+
+  <section>
+    <h2>职业类每个月的数字</h2>
+    <div style="overflow-x:auto"><table id="tbl"></table></div>
+    <details>
+      <summary>看亲属类的表格（配偶、父母、子女指美国公民的直系亲属）</summary>
+      <div style="overflow-x:auto"><table id="tbl2"></table></div>
+    </details>
+  </section>
+
+  <section>
+    <h2>这些数怎么来的</h2>
+    <ul class="plain">
+      <li><b>数据源</b>：美国国务院《Monthly Immigrant Visa Issuance Statistics》里的“IV Issuances by Post and Visa Class”月度报告，取 Guangzhou 这一个签证处的数字。</li>
+      <li><b>国务院目前只公布到 <span id="lastm"></span></b>。之后的月份还没出，出了我会补上。</li>
+      <li><b>这是按签证处算的，不是按出生地算的。</b>在广州拿签证的绝大多数是中国大陆出生的人，但也有少数例外；大陆出生的人也有极少数在别的领馆拿。</li>
+      <li><b>只算走领馆程序的。</b>在美国境内递 485 调整身份的人不在这里，他们和走领馆的人用的是同一批名额。485 的排队情况看 <a href="/eb1-china-queue/">EB-1</a>、<a href="/eb2-china-queue/">EB-2</a>、<a href="/eb3-china-queue/">EB-3</a> 的排队工具。</li>
+      <li><b>EB-5</b> 把老代码（C5、T5、I5、R5）和 2022 年改革后的新代码（RR、RH、RI、NR、NH、NU、RU 等）加在一起。</li>
+      <li><b>F2A</b> 把 F2A 和 FX 两个代码加在一起。FX 是 F2A 里不受国别上限限制的那部分。</li>
+      <li><b>2024 年 10 月</b>的报告没取到，所以从 2024 年 11 月开始。</li>
+      <li>国务院注明这些是初步数据，之后可能修订。</li>
+    </ul>
+    <p class="note">这是个人整理的公开数据，不是法律意见。</p>
+  </section>
+
+  <footer>
+    <p>波士顿阿漂 整理 · 国务院出新月份后更新。</p>
+    <p><a href="/">全部工具</a> · <a href="/method.html">数据和方法</a> · <a href="/privacy.html">免责声明和隐私</a></p>
+  </footer>
+</main>
+
+<script>
+/* ============ DATA: 国务院 IV Issuances by Post and Visa Class，Post = Guangzhou ============
+   每个月一行，键是报告里的 Visa Class 原始代码。更新：在末尾加新月份即可。 */
+const RAW = {
+  '2024-11': {B2A:1,C5:8,CR1:35,CR2:2,DV:1,E1:435,E2:142,E3:141,EW:155,F1:14,F2A:38,F2B:20,F3:57,F4:205,FX:59,GV1:4,GV2:4,GV3:4,I5:991,IR1:85,IR2:43,IR5:609,IW:2,R5:1,SB1:4,SE:1,T5:12},
+  '2024-12': {C5:7,CR1:85,CR2:12,DV:2,E1:222,E2:137,E3:138,EW:62,F1:9,F2A:55,F2B:427,F3:8,F4:79,FX:35,GV1:3,GV2:2,GV3:2,I5:493,IR1:148,IR2:50,IR5:969,R5:3,SB1:2,T5:15},
+  '2025-01': {C5:3,CQ1:1,CR1:66,CR2:11,DV:11,E1:335,E2:79,E3:75,EW:51,F1:8,F2A:35,F2B:78,F3:13,F4:36,FX:32,GV1:1,GV2:1,GV3:1,I5:346,IR1:138,IR2:46,IR5:658,R5:2,RR:4,SB1:3,T5:6},
+  '2025-02': {C5:3,CR1:52,CR2:9,DV:2,E1:140,E2:35,E3:117,EW:33,F1:10,F2A:5,F2B:64,F3:61,F4:58,FX:15,I5:304,IR1:92,IR2:52,IR5:650,R5:2,RH1:2,RH3:2,RR1:7,RR2:2,RR3:7,SB1:1,SQ1:1,SQ2:1,SQ3:3,T5:6},
+  '2025-03': {C5:10,CR1:47,CR2:6,DV:4,E1:79,E2:39,E3:99,EW:59,F1:23,F2A:55,F2B:39,F3:115,F4:103,FX:44,I5:817,IR1:95,IR2:47,IR5:561,IW:1,R5:1,RH1:9,RH2:7,RH3:7,RR1:67,RR2:28,RR3:66,SB1:5,T5:12},
+  '2025-04': {CR1:39,CR2:8,DV:3,E1:104,E2:38,E3:27,EW:70,F1:16,F2A:36,F2B:51,F3:54,F4:121,FX:51,GV1:2,GV2:1,GV3:2,I5:5,IR1:105,IR2:55,IR5:420,IW:2,RH1:1,RH2:1,RH3:1,RR1:15,RR2:9,RR3:18,SB1:6},
+  '2025-05': {CR1:32,CR2:10,DV:5,E1:33,E2:47,E3:33,EW:66,F1:38,F2A:11,F2B:198,F3:368,F4:93,FX:18,GV1:1,GV3:1,I5:1,IB1:1,IR1:99,IR2:49,IR5:477,IW:3,RH1:3,RH2:3,RH3:5,RR1:13,RR2:2,RR3:18,T5:3},
+  '2025-06': {CR1:40,CR2:4,DV:4,E1:51,E2:35,E3:17,EW:26,F1:6,F2A:7,F2B:23,F3:32,F4:671,FX:21,I5:4,IB1:2,IR1:94,IR2:45,IR5:493,IW:7,RH1:1,RH3:3,RR1:3,RR2:1,RR3:8,SB1:8},
+  '2025-07': {CR1:50,CR2:10,DV:1,E1:60,E2:67,E3:70,EW:63,F1:72,F2A:8,F2B:228,F3:377,F4:806,FX:83,I5:9,IR1:110,IR2:71,IR5:547,NH1:1,RH3:1,RR1:47,RR2:23,RR3:68,SB1:6},
+  '2025-08': {C5:1,CR1:64,CR2:18,DV:1,E1:46,E2:46,E3:40,EW:53,F1:61,F2A:203,F2B:178,F3:219,F4:355,FX:61,I5:35,IR1:90,IR2:64,IR5:542,IW:1,RH1:1,RR1:24,RR2:9,RR3:33,SB1:4},
+  '2025-09': {C5:4,CR1:23,CR2:8,DV:7,E1:10,E2:1,E3:1,EW:14,F1:33,F2A:38,F2B:36,F3:108,F4:205,FX:38,I5:113,IR1:64,IR2:35,IR5:356,RR1:9,RR2:2,RR3:13,SB1:1},
+  '2025-10': {CR1:30,CR2:5,DV:4,E1:78,E2:59,E3:12,EW:36,F1:21,F2A:2,F2B:28,F3:80,F4:129,FX:88,GV1:2,GV2:1,GV3:2,I5:192,IR1:104,IR2:49,IR5:393,R5:7,RR1:51,RR2:25,RR3:58,SB1:2,T5:18},
+  '2025-11': {CR1:66,CR2:9,DV:1,E1:167,E2:40,E3:32,EW:44,F1:66,F2A:4,F2B:139,F3:123,F4:161,FX:65,GV1:2,GV2:1,GV3:2,I5:83,IR1:117,IR2:51,IR5:653,NH1:1,NH2:1,NH3:1,RH1:1,RH2:1,RH3:1,RI:1,RR1:46,RR2:15,RR3:49,SB1:3,T5:3},
+  '2025-12': {CR1:74,CR2:26,DV:1,E1:73,E2:44,E3:40,EW:66,F1:12,F2A:3,F2B:61,F3:70,F4:71,FX:108,GV1:1,GV2:2,GV3:1,I5:84,IR1:180,IR2:81,IR5:708,R5:2,RH1:1,RR1:65,RR2:32,RR3:95,T5:2},
+  '2026-01': {C5:1,CR1:122,CR2:32,E1:143,E2:35,E3:26,EW:56,F1:17,F2A:4,F2B:37,F3:39,F4:72,FX:79,GV1:1,I5:156,IR1:184,IR2:100,IR5:893,IW:2,RR1:17,RR2:13,RR3:34,SB1:4,T5:2},
+  '2026-02': {CR1:60,CR2:15,E1:98,E2:16,E3:14,EW:16,F1:9,F2A:9,F2B:31,F3:25,F4:37,FX:55,GV1:1,GV3:2,I5:290,IR1:106,IR2:49,IR5:533,R5:1,RH3:2,RR1:8,RR2:4,RR3:13,SB1:3,T5:4}
+};
+/* 类别 → 代码。EB-5 用前缀匹配新老代码。 */
+const EB5_RE = /^(C5|T5|I5|R5|NU|RU|NR|RR|NH|RH|NI|RI)\d?$/;
+const GROUPS = {
+  eb1:   { name: 'EB-1', codes: ['E1'] },
+  eb2:   { name: 'EB-2', codes: ['E2'] },
+  eb3:   { name: 'EB-3', codes: ['E3'] },
+  ew:    { name: 'EW', codes: ['EW'] },
+  eb5:   { name: 'EB-5', re: EB5_RE },
+  eball: { name: '职业类合计', sum: ['eb1','eb2','eb3','ew','eb5'] },
+  sp:    { name: '公民配偶', short: '配偶', codes: ['IR1','CR1'] },
+  par:   { name: '公民父母', short: '父母', codes: ['IR5'] },
+  ch:    { name: '公民未成年子女', short: '子女', codes: ['IR2','CR2'] },
+  f1:    { name: 'F1', codes: ['F1'] },
+  f2a:   { name: 'F2A', codes: ['F2A','FX'] },
+  f2b:   { name: 'F2B', codes: ['F2B'] },
+  f3:    { name: 'F3', codes: ['F3'] },
+  f4:    { name: 'F4', codes: ['F4'] }
+};
+const MONTHS = Object.keys(RAW).sort();
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString('en-US');
+const cnMonth = k => { const [y, m] = k.split('-'); return y + ' 年 ' + (+m) + ' 月'; };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function val(month, g){
+  const G = GROUPS[g], row = RAW[month];
+  if (G.sum) return G.sum.reduce((a, k) => a + val(month, k), 0);
+  let t = 0;
+  for (const code in row) {
+    if (G.re ? G.re.test(code) : G.codes.indexOf(code) >= 0) t += row[code];
+  }
+  return t;
+}
+
+let selIdx = MONTHS.length - 1;
+
+function render(){
+  const g = $('grp').value, G = GROUPS[g];
+  const vals = MONTHS.map(m => val(m, g));
+  const last = MONTHS.length - 1;
+  const last12 = vals.slice(-12), sum12 = last12.reduce((a, b) => a + b, 0);
+  const maxI = vals.indexOf(Math.max(...vals));
+  // 本财年：从最近一个 10 月开始
+  let fyStart = last; while (fyStart > 0 && MONTHS[fyStart].slice(5) !== '10') fyStart--;
+  const hasFy = MONTHS[fyStart].slice(5) === '10';
+  const fyVals = vals.slice(fyStart), fySum = fyVals.reduce((a, b) => a + b, 0);
+  const fyYear = +MONTHS[fyStart].slice(0, 4) + 1;
+
+  let h = '<div class="tiles">'
+    + '<div class="tile"><p class="lab">' + esc(cnMonth(MONTHS[last])) + '</p>'
+    + '<p class="big num">' + fmt(vals[last]) + '<small>张</small></p>'
+    + '<p class="sub">' + esc(G.name) + '，最新一个月</p></div>'
+    + '<div class="tile"><p class="lab">最近 12 个月平均</p>'
+    + '<p class="big num">' + fmt(sum12 / last12.length) + '<small>张/月</small></p>'
+    + '<p class="sub">12 个月合计 ' + fmt(sum12) + ' 张</p></div>';
+  if (hasFy) {
+    h += '<div class="tile wide"><p class="lab">' + fyYear + ' 财年到目前（' + esc(cnMonth(MONTHS[fyStart])) + ' 到 ' + esc(cnMonth(MONTHS[last])) + '）</p>'
+      + '<p class="big num">' + fmt(fySum) + '<small>张</small></p>'
+      + '<p class="sub">' + fyVals.length + ' 个月，平均每月 ' + fmt(fySum / fyVals.length) + ' 张。发得最多的一个月是 ' + esc(cnMonth(MONTHS[maxI])) + '（' + fmt(vals[maxI]) + ' 张）。</p></div>';
+  }
+  h += '</div>';
+  $('out').innerHTML = h;
+
+  $('charttitle').textContent = G.name + ' 每个月的签发数量';
+  const max = Math.max(1, ...vals);
+  const chart = $('chart'), xlab = $('xlab');
+  chart.innerHTML = ''; xlab.innerHTML = '';
+  MONTHS.forEach((m, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.style.height = Math.max(2, Math.round(vals[i] / max * 150)) + 'px';
+    b.setAttribute('aria-label', cnMonth(m) + '，' + fmt(vals[i]) + ' 张');
+    b.addEventListener('click', () => { selIdx = i; mark(vals, G); });
+    chart.appendChild(b);
+    // 月份标签：1 月写年份并占两格（2 月的标签省掉），其余写月份数字
+    const mm = +m.slice(5);
+    if (mm === 2 && i > 0) return;
+    const s = document.createElement('span');
+    if (mm === 1) { s.textContent = m.slice(2, 4) + '年'; s.className = 'yr'; if (i < MONTHS.length - 1) { s.style.flex = '2 1 0'; s.style.textAlign = 'left'; s.style.paddingLeft = '1px'; } }
+    else s.textContent = mm;
+    xlab.appendChild(s);
+  });
+  if (selIdx > last) selIdx = last;
+  mark(vals, G);
+
+  // 财年末现象
+  const sepI = MONTHS.map((m, i) => m.slice(5) === '09' ? i : -1).filter(i => i > 0);
+  if (sepI.length) {
+    const i = sepI[sepI.length - 1];
+    $('gap').innerHTML = '<b>9 月是财年最后一个月</b>，名额快用完时签发会明显变少：' + esc(cnMonth(MONTHS[i])) + ' ' + esc(G.name) + ' 发了 ' + fmt(vals[i]) + ' 张，前一个月是 ' + fmt(vals[i - 1]) + ' 张，10 月新财年开始后是 ' + (i + 1 <= last ? fmt(vals[i + 1]) + ' 张' : '（还没公布）') + '。';
+    $('gap').hidden = false;
+  } else $('gap').hidden = true;
+}
+
+function mark(vals, G){
+  const bs = $('chart').children;
+  for (let i = 0; i < bs.length; i++) bs[i].classList.toggle('sel', i === selIdx);
+  $('readout').textContent = cnMonth(MONTHS[selIdx]) + '：' + G.name + ' ' + fmt(vals[selIdx]) + ' 张';
+}
+
+function table(id, cols){
+  let h = '<tr><th>月份</th>' + cols.map(c => '<th>' + esc(GROUPS[c].short || GROUPS[c].name) + '</th>').join('') + '</tr>';
+  for (let i = MONTHS.length - 1; i >= 0; i--) {
+    const m = MONTHS[i];
+    h += '<tr><td>' + m.slice(0, 4) + '-' + m.slice(5) + '</td>' + cols.map(c => '<td>' + fmt(val(m, c)) + '</td>').join('') + '</tr>';
+  }
+  $(id).innerHTML = h;
+}
+
+$('lastm').textContent = cnMonth(MONTHS[MONTHS.length - 1]);
+table('tbl', ['eb1','eb2','eb3','ew','eb5']);
+table('tbl2', ['sp','par','ch','f1','f2a','f2b','f3','f4']);
+$('grp').addEventListener('change', render);
+render();
+</script>
+</body>
+</html>
