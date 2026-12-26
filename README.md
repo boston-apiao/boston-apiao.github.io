@@ -10,6 +10,7 @@
 - `perm-timeline/` PERM 进度估算（数据写在 index.html 里的 MONTHLY 和 DOL）
 - `perm-employer/` 公司 PERM 记录（index.html + data.json，data.json 是劳工部披露数据按公司汇总的结果）
 - `guangzhou-visa/` 广州领馆每月签发（数据写在 index.html 里的 RAW）
+- `case-inquiry/` 找议员催案（ZIP 对应州的表写在 index.html 里的 RANGES、EXC、MULTI，来源是人口普查局 2020 ZCTA–County 对应表）
 
 另外四个工具在各自的仓库里（eb1-china-queue、eb2-china-queue、eb3-china-queue、niw-eb1-profile），自动挂在这个站点的同名路径下。
 
