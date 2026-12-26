@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>案子卡住了找谁催：输入 ZIP 找你的议员</title>
+<meta name="description" content="输入 ZIP，告诉你去哪个官方网页找到你的一位众议员和两位参议员。附 USCIS 催办的顺序和一封英文求助信模板。">
+<meta property="og:title" content="案子卡住了找谁催">
+<meta property="og:description" content="输入 ZIP，找到你的一位众议员和两位参议员的官方页面。附催办顺序和英文求助信。">
+<style>
+:root{
+  color-scheme: light;
+  --bg:#ffffff; --panel:#f5f4f1; --ink:#161616; --ink2:#5c5c5c; --ink3:#767676;
+  --line:#e2e0db; --accent:#d42c22; --ok:#1f6f3d; --okbg:#e6f2ea;
+  --warnbg:#fbefd9; --warn:#7a4b00; --waitbg:#ececec; --wait:#444444;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    color-scheme: dark;
+    --bg:#151515; --panel:#202020; --ink:#f0f0f0; --ink2:#b4b4b4; --ink3:#9a9a9a;
+    --line:#333333; --accent:#ff7466; --ok:#7fd49c; --okbg:#1b3324;
+    --warnbg:#3a2c10; --warn:#f0c574; --waitbg:#2c2c2c; --wait:#cfcfcf;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei","Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6}
+main{max-width:600px;margin:0 auto;padding:28px 16px 56px}
+h1{font-size:30px;line-height:1.25;margin:0 0 8px;font-weight:800;letter-spacing:-.5px}
+h2{font-size:19px;margin:0 0 12px;font-weight:800}
+.kicker{font-size:14px;color:var(--ink3);margin:0 0 10px;font-weight:600}
+.rule{width:56px;height:6px;background:var(--accent);margin:16px 0 18px}
+.lede{color:var(--ink2);margin:0 0 22px}
+.num{font-variant-numeric:tabular-nums}
+form{background:var(--panel);padding:18px 16px;border-radius:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:4px;flex:1 1 130px;min-width:0}
+.field label{font-size:13px;color:var(--ink2);font-weight:600}
+select,input[type=text],input[type=date]{font:inherit;font-size:17px;padding:11px 10px;border:1.5px solid var(--line);border-radius:10px;
+  background:var(--bg);color:var(--ink);width:100%;min-height:48px;min-width:0}
+select:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{font-size:13px;color:var(--ink3);margin:10px 0 0}
+section{margin-top:26px}
+.badge{display:inline-block;font-weight:800;font-size:15px;padding:6px 12px;border-radius:999px}
+.badge.done{background:var(--okbg);color:var(--ok)}
+.badge.now{background:var(--warnbg);color:var(--warn)}
+.badge.wait{background:var(--waitbg);color:var(--wait)}
+.statusline{margin:10px 0 0;color:var(--ink2)}
+.tile{background:var(--panel);border-radius:14px;padding:16px;margin-top:12px;min-width:0}
+.tile .lab{font-size:14px;color:var(--ink2);font-weight:600;margin:0 0 2px}
+.tile .big{font-size:22px;line-height:1.3;font-weight:800;letter-spacing:-.3px;margin:0}
+.tile .sub{font-size:13.5px;color:var(--ink2);margin:8px 0 0}
+.act{display:block;text-align:center;padding:12px 10px;border-radius:10px;font-weight:800;font-size:15px;
+  text-decoration:none;min-height:48px;background:var(--ink);color:var(--bg);margin-top:12px}
+.act:hover{background:var(--accent);color:#fff}
+.act.line{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.act.line:hover{background:var(--ink);color:var(--bg)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chips button{font:inherit;font-weight:700;font-size:15px;padding:9px 14px;min-height:44px;border-radius:999px;
+  border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:0}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 20px 44px}
+ol.steps li:last-child{padding-bottom:0}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;
+  background:var(--ink);color:var(--bg);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center}
+ol.steps b{display:block;margin-bottom:2px}
+ol.steps p{margin:0;color:var(--ink2);font-size:15px}
+ol.steps .act{max-width:260px}
+textarea{display:block;width:100%;min-height:440px;margin-top:14px;padding:12px;border:1.5px solid var(--line);border-radius:10px;
+  background:var(--bg);color:var(--ink);font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;resize:vertical}
+button.copy{font:inherit;font-weight:800;font-size:15px;width:100%;min-height:48px;margin-top:10px;border:0;border-radius:10px;
+  background:var(--ink);color:var(--bg);cursor:pointer}
+button.copy:hover{background:var(--accent);color:#fff}
+.note{font-size:13.5px;color:var(--ink2);margin:10px 0 0}
+ul.plain{padding-left:20px;margin:8px 0 0;color:var(--ink2);font-size:15px}
+ul.plain li{margin-bottom:8px}
+ul.plain li b{color:var(--ink)}
+footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink3)}
+footer p{margin:0 0 6px}
+a{color:var(--ink);text-underline-offset:3px}
+[hidden]{display:none !important}
+@media (max-width:380px){h1{font-size:26px} .tile .big{font-size:20px}}
+.site{display:flex;justify-content:space-between;align-items:center;gap:4px 14px;flex-wrap:wrap;margin:-8px 0 22px;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:14px}
+.site .brand{font-weight:800;text-decoration:none;padding:10px 0}
+.site nav{display:flex;gap:16px}
+.site nav a{color:var(--ink2);text-decoration:none;padding:10px 0;font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <header class="site">
+    <a class="brand" href="/">波士顿阿漂 · 绿卡数据工具</a>
+    <nav aria-label="站点"><a href="/">工具</a><a href="/method.html">数据和方法</a><a href="/about.html">关于</a></nav>
+  </header>
+  <p class="kicker">485 / EAD / AP 卡住了 · 找议员催案</p>
+  <h1>案子卡住了，<br>找谁催？</h1>
+  <div class="rule"></div>
+  <p class="lede">输入 ZIP，告诉你去哪个官方网页找到你的一位众议员和两位参议员。下面是催办的顺序，和一封可以直接改的英文求助信。</p>
+
+  <form id="f" onsubmit="return false" novalidate>
+    <div class="row">
+      <div class="field">
+        <label for="zip">你住的地方的 ZIP</label>
+        <input id="zip" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="比如 02139" aria-describedby="ziphint">
+      </div>
+      <div class="field">
+        <label for="st">州（自动判断，可改）</label>
+        <select id="st"></select>
+      </div>
+    </div>
+    <p class="hint" id="ziphint">ZIP 只在你的浏览器里用来判断州，这个网站不保存也不上传。</p>
+  </form>
+
+  <section id="out" aria-live="polite" hidden></section>
+
+  <section>
+    <h2>找议员之前，先走这几步</h2>
+    <ol class="steps">
+      <li>
+        <b>先查到没到日子</b>
+        <p>打开 USCIS 的 Check Case Processing Times，选表格、类别和办公室，再填 receipt date，页面会告诉你哪天起可以问（case inquiry date）。没到这个日子，移民局一般不受理查询，议员办公室通常也只接超出处理时间的案子，加急和明显出错的除外。</p>
+        <a class="act line" href="https://egov.uscis.gov/processing-times/" target="_blank" rel="noopener">去查处理时间 ↗</a>
+      </li>
+      <li>
+        <b>到了日子，自己先在线催一次</b>
+        <p>在 USCIS 的 e-Request 里选 Case outside normal processing time，交完把 request 编号记下来，后面写信要用。</p>
+        <a class="act line" href="https://egov.uscis.gov/e-request/" target="_blank" rel="noopener">去 e-Request ↗</a>
+      </li>
+      <li>
+        <b>还是没动静，再找议员</b>
+        <p>一位众议员、两位参议员，三个办公室都能替你向移民局问。在议员自己的网站上找 Help with a Federal Agency 或者 Casework 这一栏。</p>
+      </li>
+      <li>
+        <b>签隐私授权书</b>
+        <p>办公室会让你先填一份 Privacy Release Form，网上填或者打印签字。不签，他们没法替你问。</p>
+      </li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>英文求助信，改一改就能用</h2>
+    <form id="lf" onsubmit="return false" novalidate>
+      <div class="row">
+        <div class="field">
+          <label for="who">写给</label>
+          <select id="who">
+            <option value="Senator">参议员</option>
+            <option value="Representative">众议员</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="form">哪个表</label>
+          <select id="form">
+            <option value="I-485">I-485 绿卡</option>
+            <option value="I-765">I-765 工卡 EAD</option>
+            <option value="I-131">I-131 回美证 AP</option>
+            <option value="I-140">I-140</option>
+            <option value="I-130">I-130</option>
+            <option value="N-400">N-400 入籍</option>
+          </select>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <div class="field">
+          <label for="rdate">Receipt date（收据上的日期）</label>
+          <input id="rdate" type="date">
+        </div>
+        <div class="field">
+          <label for="city">城市（英文）</label>
+          <input id="city" type="text" autocomplete="address-level2" placeholder="比如 Cambridge">
+        </div>
+      </div>
+      <p class="hint">这几项也只在浏览器里拼进信里，不上传。Receipt number、生日这些不要填在这里，复制出去再补。</p>
+    </form>
+    <label for="letter" class="note" style="display:block;margin-top:14px">方括号里的内容换成你自己的：</label>
+    <textarea id="letter" readonly spellcheck="false"></textarea>
+    <button class="copy" id="copy" type="button">复制这封信</button>
+    <p class="note">贴到议员网站的 Casework 表单里，或者存成附件一起交。附上收据（I-797C）的复印件。</p>
+  </section>
+
+  <section>
+    <h2>先有个数</h2>
+    <ul class="plain">
+      <li><b>议员办公室只能帮你问，不能让案子变快。</b>他们以国会办公室的名义向移民局问一次进度，再把答复转给你。答复经常是一段模板。</li>
+      <li><b>一次找一家。</b>不少办公室在网站上写明，同一个案子已经找过别的议员，他们就不再接。</li>
+      <li><b>为什么不直接显示议员的名字。</b>众议员按选区分，同一个 ZIP 可能跨几个选区，要街道地址才能确定，所以交给众议院官网去查。参议员每州两位，参议院官网的州页面上有名字、电话和联系入口。</li>
+      <li><b>换届。</b>2027 年 1 月 3 日新一届国会任期开始，换了人的州和选区，官网名单会跟着更新。之前交给旧办公室的求助多半要重新提交，先问一下办公室。</li>
+      <li><b>ZIP 怎么对应到州。</b>用的是美国人口普查局 2020 年的 ZIP 区域和州的对应表。有 137 个 ZIP 跨了州界，碰到会让你自己选住在哪一边。</li>
+    </ul>
+    <p class="note">这是个人整理的公开信息，不是法律意见。案子本身的问题请找移民律师。</p>
+  </section>
+
+  <footer>
+    <p>波士顿阿漂 整理 · 入口都是众议院、参议院和 USCIS 的官方网页。</p>
+    <p><a href="/">全部工具</a> · <a href="/method.html">数据和方法</a> · <a href="/privacy.html">免责声明和隐私</a></p>
+  </footer>
+</main>
+
+<script>
+/* ZIP 前三位 → 州。来源：美国人口普查局 2020 ZCTA–County 对应表，33,791 个 ZCTA 全部核对过。 */
+const RANGES = "NY005 PR006-007 VI008 PR009 MA010-027 RI028-029 NH030-038 ME039-049 VT050-054 MA055 VT056-059 CT060-069 NJ070-089 AE090-099 NY100-149 PA150-196 DE197-199 DC200 VA201 DC202-205 MD206-219 VA220-246 WV247-268 NC270-289 SC290-299 GA300-319 FL320-339 AA340 FL341-349 AL350-369 TN370-385 MS386-397 GA398-399 KY400-427 OH430-459 IN460-479 MI480-499 IA500-528 WI530-549 MN550-567 DC569 SD570-577 ND580-588 MT590-599 IL600-629 MO630-658 KS660-679 NE680-693 LA700-714 AR716-729 OK730-732 TX733 OK734-749 TX750-799 CO800-816 WY820-831 ID832-838 UT840-847 AZ850-865 NM870-884 TX885 NV889-898 CA900-961 AP962-966 HI967-968 GU969 OR970-979 WA980-994 AK995-999";
+/* 整个 ZIP 在另一个州的 7 个例外 */
+const EXC = { '06390':'NY', '73960':'TX', '83414':'WY', '96799':'AS', '96950':'MP', '96951':'MP', '96952':'MP' };
+/* 跨州界的 137 个 ZIP */
+const MULTI = "02861:MA/RI 03579:ME/NH 19973:DE/MD 20135:VA/WV 21874:DE/MD 21912:DE/MD 24604:VA/WV 24622:VA/WV 27048:NC/VA 28675:NC/VA 30165:AL/GA 30741:GA/TN 36855:AL/GA 37642:TN/VA 37752:TN/VA 38079:KY/TN 38326:MS/TN 38549:KY/TN 38769:AR/MS 38852:AL/MS 40965:KY/TN 42223:KY/TN 42602:KY/TN 51001:IA/SD 51023:IA/SD 51360:IA/MN 51557:IA/NE 51640:IA/MO 52542:IA/MO 52573:IA/MO 52626:IA/MO 54540:MI/WI 56027:IA/MN 56136:MN/SD 56144:MN/SD 56164:MN/SD 56219:MN/SD 56220:MN/SD 56257:MN/SD 56744:MN/ND 57026:MN/SD 57030:MN/SD 57034:IA/SD 57068:MN/SD 57255:ND/SD 57430:ND/SD 57638:ND/SD 57641:ND/SD 57642:ND/SD 57645:ND/SD 57648:ND/SD 57660:ND/SD 57717:MT/SD/WY 57724:MT/SD 57735:NE/SD 58030:MN/ND 58041:ND/SD 58043:ND/SD 58053:ND/SD 58225:MN/ND 58413:ND/SD 58436:ND/SD 58439:ND/SD 58568:ND/SD 58621:MT/ND 58623:ND/SD 58639:ND/SD 58649:ND/SD 58653:ND/SD 59221:MT/ND 59270:MT/ND 59275:MT/ND 59847:ID/MT 63673:IL/MO 65729:AR/MO 65733:AR/MO 65761:AR/MO 66541:KS/NE 66955:KS/NE 68325:KS/NE 68327:KS/NE 68420:KS/NE 68719:NE/SD 68755:NE/SD 68943:KS/NE 68978:KS/NE 69026:KS/NE 69168:CO/NE 69201:NE/SD 69212:NE/SD 69216:NE/SD 69337:NE/SD 71749:AR/LA 71937:AR/OK 71953:AR/OK 72338:AR/TN 72644:AR/MO 73949:OK/TX 75556:AR/TX 79835:NM/TX 79837:NM/TX 79922:NM/TX 80737:CO/NE 81120:CO/NM 81137:CO/NM 81324:CO/UT 82063:CO/WY 82082:CO/NE/WY 82701:SD/WY 82801:MT/WY 82930:UT/WY 83120:ID/WY 83127:ID/WY 83342:ID/UT 83856:ID/WA 84034:NV/UT 84531:AZ/UT 84536:AZ/UT 86044:AZ/UT 86504:AZ/NM 86514:AZ/NM/UT 86515:AZ/NM 87328:AZ/NM 88430:NM/TX 89010:CA/NV 89019:CA/NV 89060:CA/NV 89061:CA/NV 89421:NV/OR 89439:CA/NV 89832:ID/NV 97635:CA/OR 97910:ID/OR 97913:ID/OR 99033:ID/WA 99128:ID/WA 99362:OR/WA";
+
+const NAMES = {
+  AL:['阿拉巴马','Alabama'], AK:['阿拉斯加','Alaska'], AZ:['亚利桑那','Arizona'], AR:['阿肯色','Arkansas'],
+  CA:['加利福尼亚','California'], CO:['科罗拉多','Colorado'], CT:['康涅狄格','Connecticut'], DE:['特拉华','Delaware'],
+  FL:['佛罗里达','Florida'], GA:['佐治亚','Georgia'], HI:['夏威夷','Hawaii'], ID:['爱达荷','Idaho'],
+  IL:['伊利诺伊','Illinois'], IN:['印第安纳','Indiana'], IA:['艾奥瓦','Iowa'], KS:['堪萨斯','Kansas'],
+  KY:['肯塔基','Kentucky'], LA:['路易斯安那','Louisiana'], ME:['缅因','Maine'], MD:['马里兰','Maryland'],
+  MA:['马萨诸塞','Massachusetts'], MI:['密歇根','Michigan'], MN:['明尼苏达','Minnesota'], MS:['密西西比','Mississippi'],
+  MO:['密苏里','Missouri'], MT:['蒙大拿','Montana'], NE:['内布拉斯加','Nebraska'], NV:['内华达','Nevada'],
+  NH:['新罕布什尔','New Hampshire'], NJ:['新泽西','New Jersey'], NM:['新墨西哥','New Mexico'], NY:['纽约','New York'],
+  NC:['北卡罗来纳','North Carolina'], ND:['北达科他','North Dakota'], OH:['俄亥俄','Ohio'], OK:['俄克拉何马','Oklahoma'],
+  OR:['俄勒冈','Oregon'], PA:['宾夕法尼亚','Pennsylvania'], RI:['罗得岛','Rhode Island'], SC:['南卡罗来纳','South Carolina'],
+  SD:['南达科他','South Dakota'], TN:['田纳西','Tennessee'], TX:['得克萨斯','Texas'], UT:['犹他','Utah'],
+  VT:['佛蒙特','Vermont'], VA:['弗吉尼亚','Virginia'], WA:['华盛顿','Washington'], WV:['西弗吉尼亚','West Virginia'],
+  WI:['威斯康星','Wisconsin'], WY:['怀俄明','Wyoming'],
+  DC:['华盛顿特区','District of Columbia'], PR:['波多黎各','Puerto Rico'], VI:['美属维尔京群岛','U.S. Virgin Islands'],
+  GU:['关岛','Guam'], AS:['美属萨摩亚','American Samoa'], MP:['北马里亚纳群岛','Northern Mariana Islands']
+};
+const NO_SENATE = { DC:1, PR:1, VI:1, GU:1, AS:1, MP:1 };
+const MILITARY = { AE:1, AA:1, AP:1 };
+
+const PREFIX = {};
+for (const t of RANGES.split(' ')) {
+  const st = t.slice(0, 2), [a, b] = t.slice(2).split('-');
+  for (let n = +a; n <= +(b || a); n++) PREFIX[String(n).padStart(3, '0')] = st;
+}
+const MULTI_MAP = {};
+for (const t of MULTI.split(' ')) { const [z, s] = t.split(':'); MULTI_MAP[z] = s.split('/'); }
+
+function lookup(zip) {
+  if (MULTI_MAP[zip]) return { kind: 'multi', sts: MULTI_MAP[zip] };
+  if (EXC[zip]) return { kind: 'state', st: EXC[zip] };
+  const st = PREFIX[zip.slice(0, 3)];
+  if (!st) return { kind: 'unknown' };
+  if (MILITARY[st]) return { kind: 'military' };
+  return { kind: 'state', st };
+}
+const zh = st => NAMES[st][0] + (NO_SENATE[st] ? '' : '州');
+const en = st => NAMES[st][1];
+const houseUrl = zip => zip ? 'https://ziplook.house.gov/htbin/findrep_house?ZIP=' + zip : 'https://www.house.gov/representatives/find-your-representative';
+const senateUrl = st => 'https://www.senate.gov/states/' + st + '/intro.htm';
+
+const $ = id => document.getElementById(id);
+const S = { zip: '', bad: false, info: null, st: '', manual: false };
+
+(function fillStates() {
+  const sel = $('st');
+  sel.add(new Option('请选州', ''));
+  const states = Object.keys(NAMES).filter(k => !NO_SENATE[k]).sort();
+  for (const k of states) sel.add(new Option(k + ' ' + NAMES[k][0], k));
+  for (const k of ['DC', 'PR', 'VI', 'GU', 'AS', 'MP']) sel.add(new Option(k + ' ' + NAMES[k][0], k));
+})();
+
+function onZip() {
+  const raw = $('zip').value.trim();
+  const d = raw.replace(/\D/g, '');
+  const zip = d.length >= 5 ? d.slice(0, 5) : '';
+  S.bad = !zip && (raw.length >= 5 || /[^\d\s-]/.test(raw));
+  if (zip !== S.zip) {
+    S.zip = zip;
+    S.info = zip ? lookup(zip) : null;
+    S.manual = false;
+    S.st = S.info && S.info.kind === 'state' ? S.info.st : '';
+    $('st').value = S.st;
+  }
+  render();
+}
+function onState() { S.st = $('st').value; S.manual = true; render(); }
+function pick(st) { S.st = st; S.manual = false; $('st').value = st; render(); }
+
+function render() {
+  const out = $('out');
+  if (!S.zip && !S.st && !S.bad) { out.hidden = true; out.innerHTML = ''; letter(); return; }
+  let h = '';
+  if (S.bad) {
+    h += '<span class="badge wait">ZIP 是 5 位数字</span><p class="statusline">比如 02139。带后四位的 02139-4307 也可以，只取前五位。</p>';
+  } else if (S.info) {
+    const k = S.info.kind;
+    if (k === 'state') {
+      h += `<span class="badge done num">ZIP ${S.zip} 在${zh(S.info.st)}（${S.info.st}）</span>`;
+      if (S.manual && S.st && S.st !== S.info.st) h += `<p class="statusline">现在按你选的${zh(S.st)}来。</p>`;
+      else if (S.manual && !S.st) h += '<p class="statusline">州被清空了，重新选一下。</p>';
+    } else if (k === 'multi') {
+      h += `<span class="badge now num">ZIP ${S.zip} 跨了州界</span>`;
+      h += `<p class="statusline">这个 ZIP 一部分在${S.info.sts.map(zh).join('，一部分在')}。你住在哪边？</p><div class="chips">`;
+      for (const s of S.info.sts) h += `<button type="button" data-st="${s}" aria-pressed="${S.st === s}">${s} ${NAMES[s][0]}</button>`;
+      h += '</div>';
+    } else if (k === 'military') {
+      h += `<span class="badge now num">ZIP ${S.zip} 是军邮地址</span><p class="statusline">APO / FPO 的 ZIP 不对应某个州。在上面选你登记投票的那个州。</p>`;
+    } else {
+      h += `<span class="badge wait num">ZIP ${S.zip} 认不出是哪个州</span><p class="statusline">检查一下有没有输错。也可以直接在上面选州。</p>`;
+    }
+  } else if (S.st) {
+    h += `<span class="badge done">${zh(S.st)}（${S.st}）</span>`;
+  }
+
+  if (!S.bad) {
+    const hasZip = !!S.zip && S.info && S.info.kind !== 'unknown';
+    h += '<div class="tile"><p class="lab">第一步</p><p class="big">你的一位众议员</p>';
+    h += hasZip
+      ? `<p class="sub">众议院官网按 ZIP 查。点开会把 ${S.zip} 带过去，直接出结果。如果这个 ZIP 跨了几个选区，官网会让你再填街道地址。</p>`
+      : '<p class="sub">众议院官网按 ZIP 查。点开以后在那边输入你的 ZIP。</p>';
+    h += `<a class="act" id="house" href="${houseUrl(hasZip ? S.zip : '')}" target="_blank" rel="noopener">去众议院官网查 house.gov ↗</a></div>`;
+
+    h += '<div class="tile"><p class="lab">第二步</p>';
+    if (!S.st) {
+      h += '<p class="big">你的两位参议员</p><p class="sub">选了州，这里给出参议院官网上那个州的页面。</p>';
+    } else if (NO_SENATE[S.st]) {
+      h += `<p class="big">${zh(S.st)}没有参议员</p><p class="sub">${zh(S.st)}在国会只有一位众议院代表（${S.st === 'PR' ? 'Resident Commissioner' : 'Delegate'}），用上面的入口查，同样可以找这个办公室求助。</p>`;
+    } else {
+      h += `<p class="big">${zh(S.st)}的两位参议员</p><p class="sub">参议院官网的 ${en(S.st)} 页面，上面有两位参议员的名字、办公室电话和 Contact 入口。</p>`;
+      h += `<a class="act" id="senate" href="${senateUrl(S.st)}" target="_blank" rel="noopener">去参议院官网看 senate.gov ↗</a>`;
+    }
+    h += '</div>';
+    h += '<p class="note">进了议员自己的网站，找 Help with a Federal Agency 或 Casework。三个办公室挑一家就行。</p>';
+  }
+  out.innerHTML = h;
+  out.hidden = false;
+  letter();
+}
+
+const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+const FORMS = {
+  'I-485': 'Form I-485 (application for adjustment of status)',
+  'I-765': 'Form I-765 (application for employment authorization)',
+  'I-131': 'Form I-131 (application for advance parole / travel document)',
+  'I-140': 'Form I-140 (immigrant petition for a worker)',
+  'I-130': 'Form I-130 (petition for a relative)',
+  'N-400': 'Form N-400 (application for naturalization)'
+};
+function letter() {
+  const who = $('who').value, form = $('form').value;
+  const city = $('city').value.trim().replace(/\s+/g, ' ') || '[City]';
+  const state = S.st ? en(S.st) : '[State]';
+  const zip = S.zip || '[ZIP]';
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec($('rdate').value);
+  const rdate = m ? `${MONTHS[+m[2] - 1]} ${+m[3]}, ${m[1]}` : '[receipt date]';
+  $('letter').value =
+`Subject: Request for help with a pending USCIS case (${form})
+
+Dear ${who} [last name]:
+
+I live in ${city}, ${state} ${zip}, and I am one of your constituents. I am writing to ask for your office's help with a case that has been pending with U.S. Citizenship and Immigration Services (USCIS) for longer than its posted processing time.
+
+Case details
+Form: ${FORMS[form]}
+Receipt number: [receipt number]
+Receipt date: ${rdate}
+Office handling the case: [service center or field office]
+Applicant: [full name as shown on the receipt notice]
+Date of birth: [month/day/year]
+
+According to the USCIS Check Case Processing Times page, I have been able to ask about this case since [case inquiry date]. I submitted a service request online on [date] (request number [number]) and [have not received a reply / received a reply that did not explain the delay].
+
+[One or two sentences on how the delay affects you. For example: My work permit expires on [date], and I cannot keep working without a new one.]
+
+I would be grateful if your office could ask USCIS about the status of my case and whether anything else is needed from me. I have completed your office's privacy release form and attached a copy of my receipt notice.
+
+Thank you for your time.
+
+Sincerely,
+[Full name]
+[Street address, city, state, ZIP]
+[Phone] | [Email]`;
+}
+
+$('zip').addEventListener('input', onZip);
+$('st').addEventListener('change', onState);
+$('out').addEventListener('click', e => { const b = e.target.closest('button[data-st]'); if (b) pick(b.dataset.st); });
+for (const id of ['who', 'form', 'rdate', 'city']) { $(id).addEventListener('input', letter); $(id).addEventListener('change', letter); }
+$('copy').addEventListener('click', async () => {
+  const t = $('letter'), b = $('copy');
+  let ok = false;
+  try { await navigator.clipboard.writeText(t.value); ok = true; }
+  catch (e) { t.focus(); t.select(); try { ok = document.execCommand('copy'); } catch (e2) { ok = false; } }
+  b.textContent = ok ? '已复制' : '没复制上，长按上面的文字手动复制';
+  setTimeout(() => { b.textContent = '复制这封信'; }, 2500);
+});
+onZip();
+</script>
+</body>
+</html>
