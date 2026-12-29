@@ -34,6 +34,15 @@
   </div>
 
   <div class="card">
+    <h2>EB-2 还是 EB-3</h2>
+    <p>输入 Priority Date，并排看它在 EB-2 和 EB-3 两条队里各排在哪，两条线过去两年怎么走的。想知道“降级”有没有差别，先看这个。</p>
+    <div class="btns">
+      <a href="/eb2-eb3/">对比两条队</a>
+    </div>
+    <p class="meta num">数据：USCIS <span id="inv2"></span>积压表 · 国务院 <span id="vb2"></span>排期表</p>
+  </div>
+
+  <div class="card">
     <h2>案子卡住了找谁催</h2>
     <p>输入 ZIP，找到你的一位众议员和两位参议员的官方页面。附催办的顺序和一封英文求助信。</p>
     <div class="btns">
@@ -106,6 +115,8 @@ const SITE_DATA = {
 };
 document.getElementById('inv').textContent = SITE_DATA.inventory;
 document.getElementById('vb').textContent = SITE_DATA.bulletin;
+document.getElementById('inv2').textContent = SITE_DATA.inventory;
+document.getElementById('vb2').textContent = SITE_DATA.bulletin;
 document.getElementById('cases').textContent = SITE_DATA.cases;
 document.getElementById('perm1').textContent = SITE_DATA.perm1;
 document.getElementById('perm2').textContent = SITE_DATA.perm2;
