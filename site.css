@@ -43,6 +43,23 @@ section{margin-top:28px}
   text-decoration:none;min-height:46px;background:var(--ink);color:var(--bg);white-space:nowrap}
 .btns a:hover{background:var(--accent);color:#fff}
 
+.card h3{font-size:17px;margin:0 0 6px;font-weight:800}
+.pick{margin:26px 0 2px}
+.cat{background:var(--panel);border-radius:14px;margin-top:12px}
+.cat summary{display:flex;align-items:center;gap:12px;padding:16px;cursor:pointer;list-style:none;min-height:72px;border-radius:14px}
+.cat summary::-webkit-details-marker{display:none}
+.cat summary:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.cat .step{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}
+.cat .cat-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.cat .cat-t b{font-size:19px;font-weight:800;line-height:1.3}
+.cat .cat-t small{font-size:13.5px;color:var(--ink2);line-height:1.5;margin-top:2px}
+.cat .cnt{flex:none;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink3);font-weight:600;white-space:nowrap}
+.cat .cnt::after{content:"";width:9px;height:9px;border-right:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(45deg);margin:-5px 3px 0 0;transition:transform .15s}
+.cat[open] .cnt::after{transform:rotate(-135deg);margin-top:5px}
+.cat .tools{padding:0 10px 10px}
+.cat .card{background:var(--bg);margin:0 0 10px}
+.cat .card:last-child{margin-bottom:0}
+@media (prefers-reduced-motion:reduce){.cat .cnt::after{transition:none}}
 .prose p{margin:0 0 14px}
 .prose ul{padding-left:20px;margin:0 0 14px;color:var(--ink2);font-size:15px}
 .prose li{margin-bottom:8px}

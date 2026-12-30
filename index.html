@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>波士顿阿漂 · 绿卡数据工具</title>
-<meta name="description" content="中国大陆职业移民的免费数据工具：485 排队位置、NIW / EB-1 批准案例对比、PERM 进度估算、公司 PERM 记录、广州领馆每月签发。数据来自 USCIS、劳工部和国务院。">
+<meta name="description" content="中国大陆职业移民的免费数据工具，按申请、等排期、催案三个阶段分类：NIW / EB-1 批准案例对比、PERM 进度、485 排队位置、EB-2 和 EB-3 对比、广州领馆签发、找议员催案。数据来自 USCIS、劳工部和国务院。">
 <meta property="og:title" content="波士顿阿漂 · 绿卡数据工具">
 <meta property="og:description" content="485 排到哪了、你的引用数在批下来的人里排第几，自己查。">
 <meta property="og:type" content="website">
@@ -22,70 +22,95 @@
   <div class="rule"></div>
   <p class="lede">把 USCIS、劳工部、国务院公布的数据，和几千个公开的批准案例，做成了能直接查的小工具。免费，打开就能用。</p>
 
-  <div class="card">
-    <h2>485 排队位置</h2>
-    <p>输入 Priority Date，看 PD 比你早的还有多少份在排、你在队伍的什么位置、同月 PD 的人清得多快。</p>
-    <div class="btns">
-      <a href="/eb1-china-queue/">EB-1</a>
-      <a href="/eb2-china-queue/">EB-2</a>
-      <a href="/eb3-china-queue/">EB-3</a>
-    </div>
-    <p class="meta num">数据：USCIS <span id="inv"></span>积压表 · 国务院 <span id="vb"></span>排期表</p>
-  </div>
+  <h2 class="pick">你现在走到哪一步？点开看工具</h2>
 
-  <div class="card">
-    <h2>EB-2 还是 EB-3</h2>
-    <p>输入 Priority Date，并排看它在 EB-2 和 EB-3 两条队里各排在哪，两条线过去两年怎么走的。想知道“降级”有没有差别，先看这个。</p>
-    <div class="btns">
-      <a href="/eb2-eb3/">对比两条队</a>
+  <details class="cat" id="apply">
+    <summary>
+      <span class="step">1</span>
+      <span class="cat-t"><b>准备申请</b><small>NIW / EB-1 案例 · PERM 进度 · 公司记录</small></span>
+      <span class="cnt">3 个工具</span>
+    </summary>
+    <div class="tools">
+      <div class="card">
+        <h3>NIW / EB-1 批准案例对比</h3>
+        <p>输入引用数和文章数，看你在批下来的人里排第几，可以只和同专业的比。</p>
+        <div class="btns">
+          <a href="/niw-eb1-profile/">开始对比</a>
+        </div>
+        <p class="meta num">数据：<span id="cases"></span></p>
+      </div>
+      <div class="card">
+        <h3>PERM 还要等多久</h3>
+        <p>输入 PERM 递交的月份，看劳工部现在批到哪了、大概什么时候轮到你。</p>
+        <div class="btns">
+          <a href="/perm-timeline/">开始估算</a>
+        </div>
+        <p class="meta num">数据：<span id="perm1"></span></p>
+      </div>
+      <div class="card">
+        <h3>查公司的 PERM 记录</h3>
+        <p>输入公司英文名，看它一年办多少 PERM、批了多少、拒了多少、等了多久。</p>
+        <div class="btns">
+          <a href="/perm-employer/">查公司</a>
+        </div>
+        <p class="meta num">数据：<span id="perm2"></span></p>
+      </div>
     </div>
-    <p class="meta num">数据：USCIS <span id="inv2"></span>积压表 · 国务院 <span id="vb2"></span>排期表</p>
-  </div>
+  </details>
 
-  <div class="card">
-    <h2>案子卡住了找谁催</h2>
-    <p>输入 ZIP，找到你的一位众议员和两位参议员的官方页面。附催办的顺序和一封英文求助信。</p>
-    <div class="btns">
-      <a href="/case-inquiry/">找议员</a>
+  <details class="cat" id="queue">
+    <summary>
+      <span class="step">2</span>
+      <span class="cat-t"><b>等排期</b><small>485 排队 · EB-2 还是 EB-3 · 广州领馆</small></span>
+      <span class="cnt">3 个工具</span>
+    </summary>
+    <div class="tools">
+      <div class="card">
+        <h3>485 排队位置</h3>
+        <p>输入 Priority Date，看 PD 比你早的还有多少份在排、你在队伍的什么位置、同月 PD 的人清得多快。</p>
+        <div class="btns">
+          <a href="/eb1-china-queue/">EB-1</a>
+          <a href="/eb2-china-queue/">EB-2</a>
+          <a href="/eb3-china-queue/">EB-3</a>
+        </div>
+        <p class="meta num">数据：USCIS <span id="inv"></span>积压表 · 国务院 <span id="vb"></span>排期表</p>
+      </div>
+      <div class="card">
+        <h3>EB-2 还是 EB-3</h3>
+        <p>输入 Priority Date，并排看它在 EB-2 和 EB-3 两条队里各排在哪，两条线过去两年怎么走的。想知道“降级”有没有差别，先看这个。</p>
+        <div class="btns">
+          <a href="/eb2-eb3/">对比两条队</a>
+        </div>
+        <p class="meta num">数据：USCIS <span id="inv2"></span>积压表 · 国务院 <span id="vb2"></span>排期表</p>
+      </div>
+      <div class="card">
+        <h3>广州领馆每月发多少张</h3>
+        <p>走领馆程序的看这里：广州每个月签发的 EB-1、EB-2、EB-3、EB-5 和亲属类移民签证。</p>
+        <div class="btns">
+          <a href="/guangzhou-visa/">看每月数字</a>
+        </div>
+        <p class="meta num">数据：<span id="gz"></span></p>
+      </div>
     </div>
-    <p class="meta">入口：众议院、参议院、USCIS 官网</p>
-  </div>
+  </details>
 
-  <div class="card">
-    <h2>NIW / EB-1 批准案例对比</h2>
-    <p>输入引用数和文章数，看你在批下来的人里排第几，可以只和同专业的比。</p>
-    <div class="btns">
-      <a href="/niw-eb1-profile/">开始对比</a>
+  <details class="cat" id="stuck">
+    <summary>
+      <span class="step">3</span>
+      <span class="cat-t"><b>案子卡住了</b><small>过了处理时间，找议员催</small></span>
+      <span class="cnt">1 个工具</span>
+    </summary>
+    <div class="tools">
+      <div class="card">
+        <h3>案子卡住了找谁催</h3>
+        <p>输入 ZIP，找到你的一位众议员和两位参议员的官方页面。附催办的顺序和一封英文求助信。</p>
+        <div class="btns">
+          <a href="/case-inquiry/">找议员</a>
+        </div>
+        <p class="meta">入口：众议院、参议院、USCIS 官网</p>
+      </div>
     </div>
-    <p class="meta num">数据：<span id="cases"></span></p>
-  </div>
-
-  <div class="card">
-    <h2>PERM 还要等多久</h2>
-    <p>输入 PERM 递交的月份，看劳工部现在批到哪了、大概什么时候轮到你。</p>
-    <div class="btns">
-      <a href="/perm-timeline/">开始估算</a>
-    </div>
-    <p class="meta num">数据：<span id="perm1"></span></p>
-  </div>
-
-  <div class="card">
-    <h2>查公司的 PERM 记录</h2>
-    <p>输入公司英文名，看它一年办多少 PERM、批了多少、拒了多少、等了多久。</p>
-    <div class="btns">
-      <a href="/perm-employer/">查公司</a>
-    </div>
-    <p class="meta num">数据：<span id="perm2"></span></p>
-  </div>
-
-  <div class="card">
-    <h2>广州领馆每月发多少张</h2>
-    <p>走领馆程序的看这里：广州每个月签发的 EB-1、EB-2、EB-3、EB-5 和亲属类移民签证。</p>
-    <div class="btns">
-      <a href="/guangzhou-visa/">看每月数字</a>
-    </div>
-    <p class="meta num">数据：<span id="gz"></span></p>
-  </div>
+  </details>
 
   <section class="prose">
     <h2>先说清楚</h2>
@@ -121,6 +146,19 @@ document.getElementById('cases').textContent = SITE_DATA.cases;
 document.getElementById('perm1').textContent = SITE_DATA.perm1;
 document.getElementById('perm2').textContent = SITE_DATA.perm2;
 document.getElementById('gz').textContent = SITE_DATA.gz;
+
+/* 分类的展开状态：记住上次点开的；网址带 #apply / #queue / #stuck 时直接展开那一类 */
+const CATS = [...document.querySelectorAll('details.cat')];
+let savedOpen = [];
+try { savedOpen = JSON.parse(localStorage.getItem('home_open') || '[]'); } catch (e) {}
+const wanted = location.hash.slice(1);
+for (const d of CATS) {
+  if (savedOpen.includes(d.id) || d.id === wanted) d.open = true;
+  d.addEventListener('toggle', () => {
+    try { localStorage.setItem('home_open', JSON.stringify(CATS.filter(x => x.open).map(x => x.id))); } catch (e) {}
+  });
+}
+if (wanted && document.getElementById(wanted)) document.getElementById(wanted).scrollIntoView();
 </script>
 </body>
 </html>
